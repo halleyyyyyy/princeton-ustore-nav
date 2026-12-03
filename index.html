@@ -45,13 +45,20 @@
   }
   /* Condensed on scroll down: logo row slides away, category row stays pinned */
   .site-header.is-condensed { transform: translateY(calc(-1 * var(--collapse))); }
-  .utility-compact {
-    position: absolute; top: 0; bottom: 0; right: var(--margin); padding-top: 4px;
-    opacity: 0; visibility: hidden;
-    transition: opacity .25s ease, visibility 0s linear .25s;
-  }
-  .site-header.is-condensed .utility-compact {
-    opacity: 1; visibility: visible; transition: opacity .3s ease .12s, visibility 0s;
+  /* Desktop: one set of search/account/bag icons stays put while the logo row
+     scrolls away, then settles into the category row. */
+  @media (min-width: 1024px) {
+    .topbar { position: relative; }
+    .topbar .utility {
+      position: absolute; right: var(--margin); top: 50%; z-index: 2;
+      transform: translateY(-50%);
+      transition: transform .4s var(--ease);
+    }
+    /* The header moves up 84px while the icons move down 62px, so on screen they
+       travel just 22px: from the logo row's centre (54px) to the category row's (32px). */
+    .site-header.is-condensed .topbar .utility {
+      transform: translateY(calc(-50% + var(--collapse) - 22px));
+    }
   }
   .announcement { height: 24px; background: var(--orange); }
   .topbar {
@@ -418,10 +425,6 @@ document.addEventListener("keydown", e => {
 // Close when keyboard focus leaves the header
 header.addEventListener("focusout", e => { if (!header.contains(e.relatedTarget)) close(); });
 /* ---------- Desktop: condense on scroll (logo hides down, returns up) ---------- */
-const compactUtility = header.querySelector(".topbar .utility").cloneNode(true);
-compactUtility.classList.add("utility-compact");
-header.querySelector(".primary").appendChild(compactUtility);
-
 const COLLAPSE = 84, THRESHOLD = 6;
 let lastY = window.scrollY, ticking = false;
 function onScroll() {
