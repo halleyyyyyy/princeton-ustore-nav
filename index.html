@@ -328,6 +328,7 @@
   .s-product .name { margin: 0; font-size: 14px; line-height: 1.35; }
   .s-product .price { margin: 5px 0 0; font-size: 14px; opacity: .6; }
   .s-product:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+  .s-all:hover .nav-link::after, .s-all:focus-visible .nav-link::after { transform: scaleX(1); }
   .s-all {
     grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--rule);
     display: flex; justify-content: space-between; align-items: center;
@@ -938,7 +939,7 @@ function renderSearch(raw) {
        ${block("Suggestions", sugg.map(s => `<a href="#" data-q="${esc(s)}">${mark(s, q)}</a>`).join(""))}
      </div>
      <div class="s-main">${prods.length ? `<p class="s-title">Products</p><div class="s-products">${prods.slice(0, 4).map(productCard).join("")}</div>` : `<p class="fine">No products match yet. Try a suggestion.</p>`}</div>
-     <a class="s-all" href="#"><span>Search for “${esc(raw.trim())}”</span><span>${prods.length} product${prods.length === 1 ? "" : "s"} →</span></a>`;
+     <a class="s-all" href="#"><span class="nav-link">Search for “${esc(raw.trim())}”</span><span>${prods.length} product${prods.length === 1 ? "" : "s"}</span></a>`;
 }
 searchInput.addEventListener("input", () => renderSearch(searchInput.value));
 searchClear.addEventListener("click", () => { searchInput.value = ""; renderSearch(""); searchInput.focus(); });
