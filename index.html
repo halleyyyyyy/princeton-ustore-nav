@@ -319,7 +319,12 @@
   .s-list small { display: block; margin-top: 5px; font-size: 12px; line-height: 1.45; opacity: .5; }
   .s-list mark { background: none; color: inherit; font-weight: 700; }
   .s-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .s-product { position: relative; display: block; }
   .s-product .img { aspect-ratio: 4 / 5; margin-bottom: 10px; background: var(--placeholder); }
+  /* Wishlist save toggle on product cards */
+  .save-btn { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(250, 249, 245, .85); }
+  .save-btn[aria-pressed="true"] svg path { fill: var(--ink); }
+  .wish-btn { position: relative; }
   .s-product .name { margin: 0; font-size: 14px; line-height: 1.35; }
   .s-product .price { margin: 5px 0 0; font-size: 14px; opacity: .6; }
   .s-product:hover .name { text-decoration: underline; text-underline-offset: 3px; }
@@ -345,6 +350,7 @@
   .member-card { margin: 20px 0; padding: 15px; background: rgba(238, 127, 45, .12); }
   .member-card .big { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
   .member-card .fine { margin-top: 20px; }
+  .member-card .text-link + .text-link { display: block; margin-top: 10px; }
   .acct-links { display: flex; flex-direction: column; gap: 15px; font-size: 16px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; }
   .acct-links a:hover, .acct-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
   .acct-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
@@ -476,6 +482,10 @@
         <!-- Desktop only: shows who is signed in, without opening the menu -->
         <span class="acct-greet" id="acctGreet" hidden><span class="acct-greet-name">Hi, Alex</span></span>
       </button>
+      <a class="icon-btn wish-btn desktop-only" id="wishBtn" href="#" aria-label="Wishlist">
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg>
+        <span class="bag-count" id="wishCount" aria-hidden="true" hidden></span>
+      </a>
       <button class="icon-btn bag-btn" id="bagBtn" aria-label="Bag" aria-controls="cart" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 16.1 16.05" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.404 4h13.292c.333 0 .604.28.604.625v10c0 .345-.27.625-.604.625H1.404A.615.615 0 0 1 .8 14.625v-10C.8 4.28 1.07 4 1.404 4Z"/><path d="M5.05 6V3.778c0-.737.316-1.443.879-1.964A3.12 3.12 0 0 1 8.05 1c.796 0 1.559.293 2.121.814.563.52.879 1.227.879 1.964V6"/></svg>
         <span class="bag-count" id="bagCount" aria-hidden="true"></span>
@@ -715,6 +725,7 @@ viewport.innerHTML =
      </ul>
      <div class="m-secondary">
        <button type="button" class="m-account" data-drawer-account><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg><span class="m-account-text" id="drawerAccountText">Sign in / Account</span></button>
+       <a href="#">Wishlist</a>
        <a href="#">Gift Cards</a>
        <a href="#">Help</a>
      </div>
@@ -799,7 +810,7 @@ startRotation();
 /* =====================================================================
    Prototype store data (placeholder products and prices)
    ===================================================================== */
-const state = { user: "signed-out", bag: [
+const state = { user: "signed-out", wishlist: [], bag: [
   { id: "class-sweater", name: "Personalized Class Sweater", meta: ["Size: M", "Class year: 2029"], price: 98, qty: 1 },
   { id: "shield-mug", name: "Princeton Shield Mug", meta: ["Black"], price: 16, qty: 2 },
 ], justAdded: null };
@@ -828,11 +839,6 @@ const POPULAR = ["Sweatshirts", "Class of 2029", "Tiger Shop", "Hats", "Mugs", "
 const QUERIES = ["sweatshirt", "sweatshirts for kids", "hoodie", "hat", "beanie", "baseball cap", "mug", "tumbler", "quarter zip",
   "class of 2027", "class of 2028", "class of 2029", "class of 2030", "personalized sweater", "rowing", "football", "tiger shop",
   "gift card", "socks", "scarf", "notebook", "diploma frame", "engineering"];
-const COLLECTIONS = [
-  ...MENUS.flatMap(m => m.columns.flatMap(c => c.links.filter(l => l !== "All").map(l => ({ title: l, sub: m.label })))),
-  { title: "Tiger Shop", sub: "Your Princeton" }, { title: "Gift Cards", sub: "" },
-];
-const PAGES = ["Membership", "Order status", "Pay with TigerCard", "Store hours & locations", "Returns & exchanges"];
 const money = n => "$" + n.toFixed(2);
 const byId = id => CATALOG.find(p => p.id === id);
 
@@ -907,7 +913,7 @@ const mark = (text, q) => {
   const i = text.toLowerCase().indexOf(q);
   return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
 };
-const productCard = p => `<a class="s-product" href="#"><div class="img"></div><p class="name">${esc(p.name)}</p><p class="price">${p.from ? "From " : ""}${money(p.price)}</p></a>`;
+const productCard = p => `<div class="s-product"><a href="#"><div class="img"></div><p class="name">${esc(p.name)}</p><p class="price">${p.from ? "From " : ""}${money(p.price)}</p></a><button type="button" class="save-btn" data-save="${p.id}" aria-pressed="${state.wishlist.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist"><svg width="16" height="14" viewBox="0 0 18 16" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linejoin="round"><path d="M9 14.6S1.2 10.1 1.2 5.1A3.9 3.9 0 0 1 5.1 1.2c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3a3.9 3.9 0 0 1 3.9 3.9c0 5-7.8 9.5-7.8 9.5Z"/></svg></button></div>`;
 function renderSearch(raw) {
   const q = raw.trim().toLowerCase();
   searchClear.hidden = !q;
@@ -920,9 +926,7 @@ function renderSearch(raw) {
   const words = q.split(/\s+/);
   const prods = CATALOG.filter(p => words.every(w => (p.name + " " + p.tags).toLowerCase().includes(w)));
   const sugg = QUERIES.filter(s => s.includes(q)).slice(0, 5);
-  const cols = COLLECTIONS.filter(c => c.title.toLowerCase().includes(q)).slice(0, 4);
-  const pages = PAGES.filter(p => p.toLowerCase().includes(q)).slice(0, 3);
-  if (!prods.length && !sugg.length && !cols.length && !pages.length) {
+  if (!prods.length && !sugg.length) {
     searchBody.innerHTML =
       `<div class="s-side"><div><p class="s-title">Popular searches</p><div class="s-list">${POPULAR.map(p => `<a href="#" data-q="${esc(p)}">${esc(p)}</a>`).join("")}</div></div></div>
        <div class="s-main"><p class="s-none">No results for “${esc(raw.trim())}”</p><p class="fine">Check the spelling, or try a more general term like “sweatshirt” or “mug”.</p></div>`;
@@ -932,8 +936,6 @@ function renderSearch(raw) {
   searchBody.innerHTML =
     `<div class="s-side">
        ${block("Suggestions", sugg.map(s => `<a href="#" data-q="${esc(s)}">${mark(s, q)}</a>`).join(""))}
-       ${block("Collections", cols.map(c => `<a href="#">${mark(c.title, q)}${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</a>`).join(""))}
-       ${block("Pages", pages.map(p => `<a href="#">${mark(p, q)}</a>`).join(""))}
      </div>
      <div class="s-main">${prods.length ? `<p class="s-title">Products</p><div class="s-products">${prods.slice(0, 4).map(productCard).join("")}</div>` : `<p class="fine">No products match yet. Try a suggestion.</p>`}</div>
      <a class="s-all" href="#"><span>Search for “${esc(raw.trim())}”</span><span>${prods.length} product${prods.length === 1 ? "" : "s"} →</span></a>`;
@@ -952,8 +954,8 @@ function memberCard(kind) {
   if (kind === "lifetime")
     return `<div class="member-card"><p class="eyebrow">Membership</p><p class="big">Your 10% member discount is on</p><a class="text-link" href="#">Membership details →</a><p class="fine">Lifetime membership · No renewal needed</p></div>`;
   return kind === "manage"
-    ? `<div class="member-card"><p class="eyebrow">Membership</p><p class="big">Your 10% member discount is on</p><a class="text-link" href="#">Manage membership →</a><p class="fine">Renews May 12, 2027 · Auto-renew on</p></div>`
-    : `<div class="member-card"><p class="eyebrow">Membership</p><p class="big">Save 10% on eligible orders</p><a class="text-link" href="#">Join to save →</a><p class="fine">Excludes departmental merch, souvenirs and sale items.</p></div>`;
+    ? `<div class="member-card"><p class="eyebrow">Membership</p><p class="big">Your 10% member discount is on</p><a class="text-link" href="#">Manage membership →</a><a class="text-link" href="#">Upgrade to lifetime · $20 →</a><p class="fine">Renews May 12, 2027 · Auto-renew on</p></div>`
+    : `<div class="member-card"><p class="eyebrow">Membership</p><p class="big">Save 10% on eligible orders</p><a class="text-link" href="#">Join to save →</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental merch, souvenirs and sale items.</p></div>`;
 }
 function renderAccount() {
   const u = state.user;
@@ -963,11 +965,11 @@ function renderAccount() {
        <p class="acct-sub">Sign in to track orders, manage your membership and check out faster.</p>
        <div class="acct-btns"><button class="btn btn-dark" data-set-user="signed-in">Sign in</button><a class="btn btn-line" href="#">Create account</a></div>
        ${memberCard("join")}
-       <div class="acct-links"><a href="#">Order status</a><a href="#">Help</a></div>`
+       <div class="acct-links"><a href="#">Orders</a><a href="#">Help</a></div>`
     : `${top}<p class="acct-hello">Hi, Alex</p>
        ${isMember() ? `<p class="acct-sub">${u === "lifetime" ? "Lifetime member" : "Member"}</p>` : ""}
        ${memberCard(u === "lifetime" ? "lifetime" : u === "member" ? "manage" : "join")}
-       <div class="acct-links"><a href="#">Orders</a><a href="#">Support cases</a><a href="#">Account details</a></div>
+       <div class="acct-links"><a href="#">Orders</a><a href="#">Wishlist</a><a href="#">Help</a><a href="#">Account settings</a></div>
        <div class="acct-foot"><button data-set-user="signed-out">Sign out</button></div>`;
 }
 accountMenu.addEventListener("click", e => {
@@ -977,6 +979,20 @@ accountMenu.addEventListener("click", e => {
 
 /* ---------- Mini cart ---------- */
 const bagQty = () => state.bag.reduce((n, l) => n + l.qty, 0);
+function renderWishCount() {
+  const n = state.wishlist.length, c = document.getElementById("wishCount");
+  c.hidden = n === 0; c.textContent = n;
+  document.getElementById("wishBtn").setAttribute("aria-label", n ? `Wishlist, ${n} saved` : "Wishlist");
+}
+searchBody.addEventListener("click", e => {
+  const b = e.target.closest("[data-save]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.save, i = state.wishlist.indexOf(id);
+  if (i < 0) state.wishlist.push(id); else state.wishlist.splice(i, 1);
+  b.setAttribute("aria-pressed", i < 0);
+  renderWishCount();
+}, true);
 function renderBadge() {
   const n = bagQty(), badge = document.getElementById("bagCount");
   badge.hidden = n === 0; badge.textContent = n;
@@ -1003,7 +1019,7 @@ function renderCart() {
       <div class="price">${money(l.price * l.qty)}</div></div>`).join("");
   const member = isMember()
     ? `<div class="sum-row"><span>Member savings (10%)</span><span>−${money(savings)}</span></div>`
-    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to save →</a><p class="fine">Excludes departmental merch, souvenirs and sale items.</p></div>`;
+    : `<div class="member-card"><p class="big">Members save ${money(savings)} on this order</p><a class="text-link" href="#">Join to save →</a><p class="fine">Annual $15 a year, or lifetime for a one-time $35. Excludes departmental merch, souvenirs and sale items.</p></div>`;
   cartEl.innerHTML = head + added + `<div class="cart-items">${lines}</div>
     <div class="cart-foot">${member}
       <div class="sum-row total"><span>Subtotal</span><span>${money(isMember() ? subtotal - savings : subtotal)}</span></div>
@@ -1056,6 +1072,7 @@ document.getElementById("protoAdd").addEventListener("click", e => {
 });
 renderBadge();
 renderGreeting();
+renderWishCount();
 </script>
 </body>
 </html>
