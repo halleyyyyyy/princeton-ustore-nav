@@ -100,6 +100,20 @@
   .icon-btn svg { display: block; }
   .topbar-left { display: none; }
   .bag-btn { position: relative; }
+  /* Signed-in greeting beside the account icon (desktop) */
+  .account-btn { position: relative; }
+  .account-btn.is-signed-in { width: auto; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .acct-greet { white-space: nowrap; }
+  .acct-greet[hidden] { display: none; }
+  .acct-greet-name { font-size: 14px; line-height: 1.2; }                 /* Body Small */
+  /* Members don't need the join offer */
+  body.is-member .mega-foot p:first-child, body.is-member .m-promo { display: none; }
+  .mega-foot p:last-child { margin-left: auto; }
+  .account-btn.is-signed-in:hover .acct-greet-name { text-decoration: underline; text-underline-offset: 3px; }
+  /* Mobile menu: account row */
+  .m-account { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .m-account-text { display: flex; flex-direction: column; gap: 5px; }
+  .m-account-status { font-size: 12px; line-height: 1.2; letter-spacing: 0; text-transform: none; opacity: .6; }
   .bag-count {
     position: absolute; top: -3px; right: -7px; min-width: 15px; height: 15px; padding: 0 4px;
     border-radius: 8px; background: var(--ink); color: var(--paper);
@@ -393,6 +407,8 @@
     .topbar .logo { width: 120px; height: 30px; }
     .utility { justify-self: end; gap: 20px; }
     .utility .desktop-only { display: none; }
+    .acct-greet { display: none !important; } /* mobile keeps the icon; greeting lives in the menu */
+    .account-btn.is-signed-in { width: 24px; display: grid; }
     .tile { grid-column: span 6; }
 
     .announcement { font-size: 10px; letter-spacing: .06em; }
@@ -455,8 +471,10 @@
       <button class="icon-btn desktop-only" data-open-search aria-label="Search" aria-controls="searchPanel">
         <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M14.875 14.875 11.8 11.8m1.658-4.008a5.667 5.667 0 1 1-11.333 0 5.667 5.667 0 0 1 11.333 0Z" stroke="#20221F" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <button class="icon-btn" id="accountBtn" aria-label="Account" aria-haspopup="dialog" aria-controls="accountMenu" aria-expanded="false">
+      <button class="icon-btn account-btn" id="accountBtn" aria-label="Account" aria-haspopup="dialog" aria-controls="accountMenu" aria-expanded="false">
         <svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg>
+        <!-- Desktop only: shows who is signed in, without opening the menu -->
+        <span class="acct-greet" id="acctGreet" hidden><span class="acct-greet-name">Hi, Alex</span></span>
       </button>
       <button class="icon-btn bag-btn" id="bagBtn" aria-label="Bag" aria-controls="cart" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 16.1 16.05" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.404 4h13.292c.333 0 .604.28.604.625v10c0 .345-.27.625-.604.625H1.404A.615.615 0 0 1 .8 14.625v-10C.8 4.28 1.07 4 1.404 4Z"/><path d="M5.05 6V3.778c0-.737.316-1.443.879-1.964A3.12 3.12 0 0 1 8.05 1c.796 0 1.559.293 2.121.814.563.52.879 1.227.879 1.964V6"/></svg>
@@ -696,7 +714,7 @@ viewport.innerHTML =
        `<li><button class="m-row" data-sub="${m.id}"><span>${esc(m.label)}</span>${chevron("right")}</button></li>`).join("")}
      </ul>
      <div class="m-secondary">
-       <button type="button" data-drawer-account style="display:flex;align-items:center;gap:12px"><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg>Sign in / Account</button>
+       <button type="button" class="m-account" data-drawer-account><svg width="16" height="17" viewBox="0 0 16 16.12" fill="none" stroke="#20221F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15.315c0-3.866-3.134-7-7-7s-7 3.134-7 7h14Z"/><path d="M11.5 4.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg><span class="m-account-text" id="drawerAccountText">Sign in / Account</span></button>
        <a href="#">Gift Cards</a>
        <a href="#">Help</a>
      </div>
@@ -947,7 +965,7 @@ function renderAccount() {
        ${memberCard("join")}
        <div class="acct-links"><a href="#">Order status</a><a href="#">Help</a></div>`
     : `${top}<p class="acct-hello">Hi, Alex</p>
-       <p class="acct-sub">${u === "lifetime" ? "Princeton University Store lifetime member" : u === "member" ? "Princeton University Store member" : "alex@example.com"}</p>
+       ${isMember() ? `<p class="acct-sub">${u === "lifetime" ? "Lifetime member" : "Member"}</p>` : ""}
        ${memberCard(u === "lifetime" ? "lifetime" : u === "member" ? "manage" : "join")}
        <div class="acct-links"><a href="#">Orders</a><a href="#">Support cases</a><a href="#">Account details</a></div>
        <div class="acct-foot"><button data-set-user="signed-out">Sign out</button></div>`;
@@ -1003,9 +1021,23 @@ cartEl.addEventListener("click", e => {
 });
 
 /* ---------- Prototype controls ---------- */
+/* ---------- Signed-in greeting (desktop header + mobile menu) ---------- */
+const STATUS = { "signed-in": "Join to save 10%", member: "Member", lifetime: "Lifetime member" };
+function renderGreeting() {
+  const u = state.user, signedIn = u !== "signed-out";
+  document.getElementById("acctGreet").hidden = !signedIn;
+  accountBtn.classList.toggle("is-signed-in", signedIn);
+  document.body.classList.toggle("is-member", isMember());
+  accountBtn.setAttribute("aria-label", signedIn ? `Account: Alex, ${STATUS[u]}` : "Account: sign in");
+  document.getElementById("drawerAccountText").innerHTML = signedIn
+    ? `<span>Hi, Alex</span><span class="m-account-status">${esc(STATUS[u])}</span>`
+    : "Sign in / Account";
+}
+
 function setUser(u) {
   state.user = u;
   document.querySelectorAll("[data-user]").forEach(b => b.setAttribute("aria-pressed", b.dataset.user === u));
+  renderGreeting();
   if (layer === "cart") renderCart();
 }
 document.querySelectorAll("[data-user]").forEach(b => b.addEventListener("click", () => {
@@ -1023,6 +1055,7 @@ document.getElementById("protoAdd").addEventListener("click", e => {
   e.stopPropagation();
 });
 renderBadge();
+renderGreeting();
 </script>
 </body>
 </html>
