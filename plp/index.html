@@ -403,7 +403,10 @@
   /* Quick shop is one scrolling column at every size: gallery on top, details
      below, Add To Bag pinned. 480px wide on desktop; a bottom sheet on phones. */
   .qs-media { display: none; }
-  @media (min-width: 601px) { .quick { width: min(100%, 480px); } }
+  @media (min-width: 601px) {
+    .quick { width: min(100%, 480px); }
+    .qs-track { height: auto; aspect-ratio: 1; } /* square images, full drawer width */
+  }
 
   /* ---------- Smaller screens ---------- */
   @media (max-width: 1100px) {
