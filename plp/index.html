@@ -224,8 +224,15 @@
   .controls { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 1px 0 10px; border-bottom: 1px solid var(--dark-cream); font-size: 14px; line-height: 1.3; }
   .controls-right { display: flex; gap: 20px; align-items: center; }
   .ctl { display: flex; gap: 10px; align-items: center; }
-  .ctl .muted { transition: color .2s; }
-  .ctl:hover .muted { color: var(--black); }
+  /* Hover (Figma): a black rule sits on the divider under the hovered control,
+     and slides across when you move between Sort and Filters */
+  .ctl-line {
+    position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--black);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s var(--ease), transform .45s var(--ease), width .45s var(--ease);
+  }
+  .ctl-line.is-on { opacity: 1; }
+  .ctl-line.no-slide { transition: opacity .25s var(--ease); }
   .ctl-clear { display: none; width: 16px; height: 16px; place-items: center; margin-left: -4px; }
   .is-filtered .ctl-clear { display: grid; }
   /* Sort uses the system dropdown: a transparent native select sits over the label */
@@ -536,9 +543,10 @@
 
   <div class="controls" id="controls">
     <p class="muted" id="results">48 Results</p>
+    <span class="ctl-line" id="ctlLine" aria-hidden="true"></span>
     <div class="controls-right">
-      <label class="ctl sort-ctl"><span class="muted">Sort By</span><span id="sortVal" aria-hidden="true">( Featured )</span><select id="sortSelect" aria-label="Sort by"></select></label>
-      <span class="ctl">
+      <label class="ctl sort-ctl" data-line><span class="muted">Sort By</span><span id="sortVal" aria-hidden="true">( Featured )</span><select id="sortSelect" aria-label="Sort by"></select></label>
+      <span class="ctl" data-line>
         <button class="ctl" id="filterBtn" aria-haspopup="dialog"><span class="muted">Filters</span><span id="filterCount">( 0 )</span></button>
         <button class="ctl-clear" id="filterClear" aria-label="Clear all filters"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7" stroke="#0a0a0a"/></svg></button>
       </span>
@@ -749,6 +757,26 @@
   sortSelect.innerHTML = SORTS.map(s => `<option>${s}</option>`).join("");
   sortSelect.onchange = () => $("#sortVal").textContent = `( ${sortSelect.value} )`;
   const setSortOpen = () => {};
+
+  /* Underline that translates between the hovered controls */
+  const line = $("#ctlLine"), controls = $("#controls");
+  function moveLine(el) {
+    const c = controls.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const wasOn = line.classList.contains("is-on");
+    line.classList.toggle("no-slide", !wasOn); // first appearance: fade in place, no slide from the left
+    line.style.transform = `translateX(${r.left - c.left}px)`;
+    line.style.width = `${r.width}px`;
+    if (!wasOn) { line.offsetWidth; line.classList.remove("no-slide"); }
+    line.classList.add("is-on");
+  }
+  controls.querySelectorAll("[data-line]").forEach(el => {
+    el.addEventListener("mouseenter", () => moveLine(el));
+    el.addEventListener("focusin", () => moveLine(el));
+    el.addEventListener("focusout", () => { if (!el.matches(":hover")) line.classList.remove("is-on"); });
+  });
+  controls.querySelector(".controls-right").addEventListener("mouseleave", () => {
+    if (!controls.querySelector("[data-line]:focus-within")) line.classList.remove("is-on");
+  });
 
   /* ================= Drawers ================= */
   const scrim = $("#scrim");
