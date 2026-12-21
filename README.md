@@ -25,6 +25,17 @@ Then open http://localhost:4173.
 - Product cards slide their button up from below on hover.
 - A "State" picker in the bottom-left corner switches between the designed states: standard, sale, sold out (Notify Me opens the email field), select store, pickup unavailable, both bundles, personalization (single and multi-field, with a live preview), and signed in as a member (`?state=signed-in`: greeting in the header, member price applied everywhere). Link to one with `?state=soldout` and so on.
 
+## Product listing page prototype
+
+`plp/` is the Sweatshirts listing page from the PLP frames in Figma, open at http://localhost:4173/plp/.
+
+- The category cards use the homepage carousel: arrow buttons appear on hover, and an arrow slides in beside the label. The cards flex so the next one always bleeds 70px off the right edge (215px cards at 1440).
+- Product cards slide Quick Shop, What's Included or Sold Out up over the price on hover. On mobile the button is always showing.
+- Filters open from the right with Apply and Clear pinned to the bottom of the viewport.
+- Quick shop is a right-hand drawer on desktop and a sheet that pushes up from the bottom on mobile. Add To Bag pins to the bottom of the panel only when the content scrolls.
+- The "State" picker covers: standard, filters open, filtered, quick shop, and quick shop for a bundle with and without selectors (`?state=quickshop-bundle` and so on).
+- Shared header, footer and icons come from `pdp/` (the page is assembled from the PDP's nav and footer).
+
 ## Homepage prototype
 
 `homepage/` is a styled homepage built from the HP_1 frames in Figma, open at http://localhost:4173/homepage/.
