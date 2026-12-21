@@ -931,7 +931,7 @@
       const c = p.colors[qsel.color];
       qs.innerHTML = `<div class="qs-top">${head()}${gallery(mediaSlides(p), "qs-inline")}</div>
         <div class="qs-title">${p.tag && p.tag !== "Sold Out" ? `<p class="tag">${p.tag}</p>` : ""}<h2>${p.name}</h2></div>
-        ${p.sale ? `<div class="qs-sale"><b class="bold">${p.sale.now}</b><span class="qs-was">${p.sale.was}</span><span class="small muted">${p.sale.code}</span></div>` : priceRow(p.member, p.price)}
+        ${p.sale ? `<div class="qs-sale"><b class="bold">${p.sale.now}</b><span class="qs-was">${p.sale.was}</span></div>` : priceRow(p.member, p.price)}
         <div class="field"><p class="small">Color: ${c.name}</p>
           <div class="swatches">${p.colors.map((o, j) => `<button class="swatch" data-j="${j}" aria-pressed="${j === qsel.color}" aria-label="${o.name}"><img src="${o.img}" alt=""></button>`).join("")}</div></div>
         <div class="field"><p class="small">Size: ${SIZES[qsel.size]}</p>
