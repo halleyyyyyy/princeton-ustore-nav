@@ -400,23 +400,10 @@
   .pitem p + p { display: flex; gap: 10px; color: var(--grey); margin-top: 5px; }
   .pitem .bar { color: var(--dark-cream); }
 
-  /* Desktop quick shop (Figma 394:47484): gallery and details in two equal columns.
-     From 1101px the drawer's left edge lines up with the 2nd grid column, so it
-     spans the last 3 columns (1065px at 1440).                               */
-  @media (min-width: 601px) {
-    .quick { flex-direction: row; width: min(100%, 726px); }
-    .quick .qs-scroll { flex: 0 0 50%; min-width: 0; } /* gallery and details split the drawer 50/50 */
-    .qs-media {
-      flex: 0 0 50%; min-width: 0; padding: 20px; border-right: 1px solid var(--dark-cream);
-      display: flex; flex-direction: column; align-items: center; overflow: hidden;
-    }
-    .qs-media .qs-gallery { width: min(100%, calc(100vh - 84px)); }
-    .qs-media .qs-track { height: auto; aspect-ratio: 1; }
-    .qs-inline { display: none; }
-  }
-  @media (min-width: 1101px) {
-    .quick { width: calc((100% - 2 * var(--pad) - 60px) * .75 + 40px + var(--pad)); }
-  }
+  /* Quick shop is one scrolling column at every size: gallery on top, details
+     below, Add To Bag pinned. 480px wide on desktop; a bottom sheet on phones. */
+  .qs-media { display: none; }
+  @media (min-width: 601px) { .quick { width: min(100%, 480px); } }
 
   /* ---------- Smaller screens ---------- */
   @media (max-width: 1100px) {
