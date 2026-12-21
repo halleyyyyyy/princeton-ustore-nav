@@ -722,7 +722,7 @@
         <a href="../pdp/${p.bundle === "letter" ? "?state=bundle" : p.bundle === "party" ? "?state=bundle-simple" : ""}" class="card-name">${p.name}</a>
         <div class="card-foot">
           <div class="card-prices">${prices}</div>
-          <p class="small muted">${p.sub}</p>
+          <p class="small muted">${p.colors && p.colors.length > 1 ? `${p.colors[0].name} (+${p.colors.length - 1} more)` : p.sub}</p>
           ${cta}
         </div>
       </div>
