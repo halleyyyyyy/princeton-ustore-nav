@@ -100,21 +100,12 @@
   }
   /* Scrolled state reads "THE U STORE"; the rest sits in Dark Cream */
   .ltr.is-muted { fill: var(--dark-cream); }
-  /* Desktop hover: the whole name fills in black, letter by letter */
-  @media (hover: hover) {
-    .wordmark:hover .ltr.is-muted { fill: var(--black); }
-  }
   .wordmark:focus-visible .ltr.is-muted { fill: var(--black); }
   /* Returning home: the whole name stays black while it swaps back to Est. 1905 */
   .nav.is-intro .ltr.is-muted { fill: var(--black); transition: none; }
 
   .categories { display: flex; gap: 20px; padding-bottom: 3px; font-size: 18px; font-weight: 500; line-height: 1; white-space: nowrap; }
-  .categories a { position: relative; }
-  .categories a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor;
-    transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
-  }
-  .categories a:hover::after { transform: scaleX(1); }
+  /* No hover states in the homepage nav */
   .utility { justify-self: end; display: flex; gap: 30px; align-items: center; }
   .utility a { display: grid; place-items: center; }
   .menu-btn { display: none; }
