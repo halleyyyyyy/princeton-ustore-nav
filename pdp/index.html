@@ -710,7 +710,17 @@
         }
         hx.putImageData(d, 0, 0);
         place(hc, .44, .50, .46, .46);
-        bundleFlat = c.toDataURL("image/jpeg", .92);
+        // Centre the pair: find where the products actually sit, then shift so the white margin is even on every side
+        const cd = x.getImageData(0, 0, N, N).data;
+        let bx0 = N, by0 = N, bx1 = 0, by1 = 0;
+        for (let py = 0; py < N; py += 2) for (let px = 0; px < N; px += 2) {
+          const k = (py * N + px) * 4;
+          if (Math.min(cd[k], cd[k + 1], cd[k + 2]) < 245) { if (px < bx0) bx0 = px; if (px > bx1) bx1 = px; if (py < by0) by0 = py; if (py > by1) by1 = py; }
+        }
+        const out = document.createElement("canvas"); out.width = out.height = N;
+        const ox = out.getContext("2d"); ox.fillStyle = "#fff"; ox.fillRect(0, 0, N, N);
+        ox.drawImage(c, Math.round((N - (bx1 - bx0)) / 2 - bx0), Math.round((N - (by1 - by0)) / 2 - by0));
+        bundleFlat = out.toDataURL("image/jpeg", .92);
         if (P.bundle) { refreshGalleryImages(); syncSticky(); }
       });
     }
