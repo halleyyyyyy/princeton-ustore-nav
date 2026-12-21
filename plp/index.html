@@ -400,14 +400,14 @@
   .pitem p + p { display: flex; gap: 10px; color: var(--grey); margin-top: 5px; }
   .pitem .bar { color: var(--dark-cream); }
 
-  /* Desktop quick shop (Figma 394:47484): gallery column + 363px details panel.
+  /* Desktop quick shop (Figma 394:47484): gallery and details in two equal columns.
      From 1101px the drawer's left edge lines up with the 2nd grid column, so it
      spans the last 3 columns (1065px at 1440).                               */
   @media (min-width: 601px) {
     .quick { flex-direction: row; width: min(100%, 726px); }
-    .quick .qs-scroll { flex: 0 0 363px; }
+    .quick .qs-scroll { flex: 0 0 50%; min-width: 0; } /* gallery and details split the drawer 50/50 */
     .qs-media {
-      flex: 1 1 auto; min-width: 0; padding: 20px; border-right: 1px solid var(--dark-cream);
+      flex: 0 0 50%; min-width: 0; padding: 20px; border-right: 1px solid var(--dark-cream);
       display: flex; flex-direction: column; align-items: center; overflow: hidden;
     }
     .qs-media .qs-gallery { width: min(100%, calc(100vh - 84px)); }
