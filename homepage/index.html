@@ -191,7 +191,8 @@
   .tile:hover .tile-meta svg { opacity: 1; transform: translate(0, var(--arrow-shift, 0px)); }
 
   /* Header row: eyebrow left, square arrow buttons right (shown on section hover) */
-  .category-head { display: flex; align-items: flex-end; justify-content: space-between; }
+  /* Dark Cream rule above the heading, 10px gap (Figma 421:82383) */
+  .category-head { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--dark-cream); }
   .arrows { display: flex; gap: 10px; opacity: 0; transition: opacity .3s var(--ease); }
   .category:hover .arrows, .category:focus-within .arrows { opacity: 1; }
   .arrows button {
