@@ -458,6 +458,7 @@
   /* Small phones: keep member + non-member prices on one line inside 20px margins */
   @media (max-width: 600px) {
     .price-row { gap: 5px; }
+    .swatch { width: calc((100% - 40px) / 5); height: auto; aspect-ratio: 1; } /* same width as a size button (5 across, 10px gaps), square */
     .card-prices .nm { display: none; } /* phone cards drop the "Non-member" label so prices sit on one line */
     .price-box { gap: 6px; padding: 5px 8px 15px; }
     /* Footer stacks to one column so long links never push the page sideways */
