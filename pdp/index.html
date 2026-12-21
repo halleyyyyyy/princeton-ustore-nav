@@ -596,6 +596,7 @@
     tag: "Best Seller", name: "1991 Shield Hooded Sweatshirt",
     member: "$103.50", price: "$115",
     colors: [{ name: "Black", img: "assets/hoodie-black.png" }, { name: "Navy", img: "assets/hoodie-navy.png" }],
+    second: "assets/hoodie-navy-front.jpg", // second gallery image: a full front shot instead of the zoomed crop
     sizes: ["S", "M", "L", "XL", "2XL"],
     details: ["Arched Princeton over Shield Seal and straight University", "Classic Fit", "Kangaroo Pocket", "3-Piece Lined Hood", "Drawcords With Metal Grommets", "Ribbed Knit Cuff and Waistband", "Premium Trims"],
     pairs: true
@@ -726,19 +727,20 @@
     }
     return b[0].colors[0].img;
   }
-  function slideInner() {
+  function slideInner(i) {
+    if (i === 1 && P.second) return `<img src="${P.second}" alt="">`;
     if (P.bundle) return `<img src="${bundleImage()}" alt="">`;
     return `<img src="${mainImage()}" alt="" ${P.cover ? 'class="cover"' : ""}>`;
   }
   function renderGallery() {
-    const frames = ["", "detail-1", "detail-2"];
-    track.innerHTML = frames.map((f, i) => `<div class="slide ${f}" role="img" aria-label="${P.name}, image ${i + 1} of 3">${slideInner()}</div>`).join("");
+    const frames = ["", P.second ? "" : "detail-1", "detail-2"];
+    track.innerHTML = frames.map((f, i) => `<div class="slide ${f}" role="img" aria-label="${P.name}, image ${i + 1} of 3">${slideInner(i)}</div>`).join("");
     dots.innerHTML = frames.map((_, i) => `<button aria-label="Image ${i + 1}" aria-current="${i === 0}"></button>`).join("");
     dots.querySelectorAll("button").forEach((b, i) => b.onclick = () => track.scrollTo({ left: i * track.clientWidth }));
     track.scrollLeft = 0;
   }
   function refreshGalleryImages() {
-    track.querySelectorAll(".slide").forEach(s => s.innerHTML = slideInner());
+    track.querySelectorAll(".slide").forEach((s, i) => s.innerHTML = slideInner(i));
   }
   track.addEventListener("scroll", () => {
     const i = Math.round(track.scrollLeft / track.clientWidth);
