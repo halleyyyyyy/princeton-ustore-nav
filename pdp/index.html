@@ -450,6 +450,9 @@
     .card-cta { position: static; transform: none; height: 50px; padding: 0 10px 3px; justify-content: center; font-size: 16px; }
     .card-cta:not(.center) span + span { display: none; }
     .card-cta.center { gap: 10px; }
+    /* Mobile card spacing (Figma 398:49844): 5px between image, name, prices and colour; 16px down to the CTA */
+    .card, .card-meta, .card-foot { gap: 5px; }
+    .card-foot > :nth-last-child(2) { margin-bottom: 11px; }
     .acct-greet { display: none !important; } /* mobile keeps the icon only */
   }
   /* Small phones: keep member + non-member prices on one line inside 20px margins */
