@@ -463,6 +463,11 @@
     /* Footer stacks to one column so long links never push the page sideways */
     .footer-main { grid-template-columns: minmax(0, 1fr); }
     .signup { grid-column: auto; }
+    /* Mobile footer (Figma 385:37175): a 30% white rule above Services and About, 20px between sections */
+    .footer-main { row-gap: 20px; padding-bottom: 20px; }
+    .fcol { gap: 25px; padding: 10px 0 20px; border-top: 1px solid rgba(255,255,255,.3); }
+    .fcol ul { font-size: 16px; }
+    .compliance { padding-top: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
