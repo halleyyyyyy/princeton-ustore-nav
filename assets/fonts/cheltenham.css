@@ -1,0 +1,17 @@
+/* ITC Cheltenham Std, shared by every page. The browser only fetches the styles a page uses. */
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdLight.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdBook.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdBold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdUltra.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdLightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdBookItalic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdBoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std"; src: url("cheltenham/CheltenhamStdUltraItalic.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdLightCond.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdBookCond.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdBoldCond.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdUltraCond.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdLightCondIt.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdBookCondIt.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdBoldCondIt.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "ITC Cheltenham Std Cond"; src: url("cheltenham/CheltenhamStdUltraCondIt.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
