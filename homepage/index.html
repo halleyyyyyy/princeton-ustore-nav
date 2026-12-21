@@ -105,6 +105,8 @@
     .wordmark:hover .ltr.is-muted { fill: var(--black); }
   }
   .wordmark:focus-visible .ltr.is-muted { fill: var(--black); }
+  /* Returning home: the whole name stays black while it swaps back to Est. 1905 */
+  .nav.is-intro .ltr.is-muted { fill: var(--black); transition: none; }
 
   .categories { display: flex; gap: 20px; padding-bottom: 3px; font-size: 18px; font-weight: 500; line-height: 1; white-space: nowrap; }
   .categories a { position: relative; }
@@ -356,14 +358,14 @@
   let intro = 0;
   const cameFromSite = (() => { try { const u = new URL(document.referrer); return u.origin === location.origin && !u.pathname.includes("/homepage"); } catch { return false; } })();
   if (cameFromSite && matchMedia("(min-width: 901px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    intro = 1;
+    intro = 1; nav.classList.add("is-intro");
     const DUR = 1100, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     let t0 = null;
     const step = ts => {
       if (t0 === null) t0 = ts;
       const k = Math.min(1, (ts - t0) / DUR);
       intro = 1 - ease(k); update();
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else nav.classList.remove("is-intro");
     };
     setTimeout(() => requestAnimationFrame(step), 350);
   }
