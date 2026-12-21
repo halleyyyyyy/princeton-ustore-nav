@@ -233,6 +233,10 @@
   .ctl:hover .muted { color: var(--black); }
   .ctl-clear { display: none; width: 16px; height: 16px; place-items: center; margin-left: -4px; }
   .is-filtered .ctl-clear { display: grid; }
+  /* Sort uses the system dropdown: a transparent native select sits over the label */
+  .sort-ctl { position: relative; cursor: pointer; }
+  .sort-ctl select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; appearance: none; -webkit-appearance: none; }
+  .sort-ctl:has(select:focus-visible) { outline: 1.5px solid var(--orange); outline-offset: 3px; }
   .sort-menu {
     position: absolute; right: 90px; top: calc(100% + 1px); z-index: 20; min-width: 190px;
     background: var(--white); border: 1px solid var(--dark-cream); padding: 8px 0;
@@ -246,6 +250,7 @@
 
   /* ---------- Product grid ---------- */
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; padding: 40px 0 80px; }
+  .grid.is-filtered .promo { display: none; }
   .promo {
     display: flex; flex-direction: column; justify-content: space-between; gap: 30px;
     padding: 20px; background: var(--peach); border: 1px solid var(--orange);
@@ -261,10 +266,8 @@
   .card-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
   .card-pic img.hoodie-crop { inset: auto; left: 1.73%; top: -15.95%; width: 96.55%; height: 130%; object-fit: fill; }
   .card-pic img.cover { object-fit: cover; }
-  /* Bundle card: the two pieces overlap (Figma 394:47450) */
-  .card-pic.duo img { inset: auto; height: auto; aspect-ratio: 1; }
-  .card-pic.duo img:first-child { left: 0; top: 0; width: 77.38%; }
-  .card-pic.duo img:last-child { right: 0; top: 43.57%; width: 56.43%; mix-blend-mode: multiply; }
+  /* Party pack: square, edge-to-edge cover crop, same as its PDP gallery */
+  .card-img.full { padding: 0; }
   .card-tag { position: absolute; left: 10px; top: 13px; z-index: 2; font-family: var(--serif); font-variation-settings: normal; font-weight: 700; font-style: italic; font-size: 12px; line-height: 1; letter-spacing: -.01em; }
   .card-heart { position: absolute; top: 0; right: 0; height: 40px; padding: 0 10px; display: grid; place-items: center; z-index: 2; }
   .card-meta { display: flex; flex-direction: column; gap: 10px; padding-right: 10px; }
@@ -287,7 +290,7 @@
   .card-cta.is-out { background: var(--dark-cream); color: var(--black); }
   .card-cta.is-out .aside { color: var(--grey); opacity: 1; }
   @media (hover: hover) and (min-width: 901px) {
-    .card:hover .card-cta, .card:focus-within .card-cta { transform: none; }
+    .card:hover .card-cta, .card:has(:focus-visible) .card-cta { transform: none; }
     .card:hover .card-pic img { transform: scale(1.05); }
     .card-cta:not(.is-out):hover { background: var(--orange); color: var(--black); }
     .card-cta:hover .aside { opacity: 1; }
@@ -416,6 +419,9 @@
     /* Touch cards: CTA always exposed under the meta (Figma 398:49844) */
     .card-foot { height: auto; overflow: visible; }
     .card-prices { flex-wrap: wrap; row-gap: 5px; }
+    .card-meta { flex: 1 1 auto; }
+    .card-foot { flex: 1 1 auto; }
+    .card-cta { margin-top: auto; }
     .card-cta { position: static; transform: none; height: 50px; padding: 0 10px 3px; justify-content: center; font-size: 16px; }
     .card-cta .aside { display: none; }
     .promo h2 { font-size: 24px; margin-bottom: 20px; }
@@ -437,6 +443,7 @@
     .card-prices > span { font-size: 14px; }
     .card-prices small { font-size: 10px; }
     .card-prices .nm { display: none; } /* mobile drops the "Non-member" label */
+    .promo-code { white-space: normal; font-size: 10.5px; max-width: 100%; }
     .card-tag { left: 0; top: 0; }
     .card-heart { padding: 0; height: 24px; }
     .card-img { padding: 10px 0; }
@@ -535,13 +542,12 @@
   <div class="controls" id="controls">
     <p class="muted" id="results">48 Results</p>
     <div class="controls-right">
-      <button class="ctl" id="sortBtn" aria-haspopup="menu" aria-expanded="false"><span class="muted">Sort By</span><span id="sortVal">( Featured )</span></button>
+      <label class="ctl sort-ctl"><span class="muted">Sort By</span><span id="sortVal" aria-hidden="true">( Featured )</span><select id="sortSelect" aria-label="Sort by"></select></label>
       <span class="ctl">
         <button class="ctl" id="filterBtn" aria-haspopup="dialog"><span class="muted">Filters</span><span id="filterCount">( 0 )</span></button>
         <button class="ctl-clear" id="filterClear" aria-label="Clear all filters"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7" stroke="#0a0a0a"/></svg></button>
       </span>
     </div>
-    <div class="sort-menu" id="sortMenu" role="menu"></div>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -660,7 +666,7 @@
     { name: "Women's Mockneck Arch Princeton", img: A + "mockneck-black.jpg", member: "$64.80", price: "$72", sub: "Black", colors: [{ name: "Black", img: A + "mockneck-black.jpg" }] },
     { name: "Barbarian Heyday Tiger Sweater", img: A + "tiger-sweater-black.jpg", member: "$126", price: "$140", sub: "Black", colors: [{ name: "Black", img: A + "tiger-sweater-black.jpg" }] },
     { name: "League Women's Highland Quilted 1/4 Zip", img: A + "quilted-zip-dew.jpg", member: "$85.50", price: "$95", sub: "Dew", colors: [{ name: "Dew", img: A + "quilted-zip-dew.jpg" }] },
-    { name: "The Graduation Party Pack", bundle: "party", tag: "Bundle & Save", member: "$126", price: "$140", sub: "5 items", img: A + "grad.png" },
+    { name: "The Graduation Party Pack", bundle: "party", tag: "Bundle & Save", member: "$126", price: "$140", sub: "5 items", img: A + "grad.png", cover: true },
     { ...STD },
     { name: "Chenille 1991 Crew Sweatshirt", img: A + "crew-black.png", member: "$58.50", price: "$65", sub: "2 Colors",
       colors: [{ name: "Black", img: A + "crew-black.png" }, { name: "Grey", img: A + "crew-grey.png" }] },
@@ -677,8 +683,8 @@
 
   function cardHTML(p, i) {
     const pic = p.bundle === "letter"
-      ? `<span class="card-pic duo"><img src="${A}crew-grey.png" alt=""><img src="${A}hat-orange.png" alt=""></span>`
-      : `<span class="card-pic"><img src="${p.img}" alt="" ${p.crop ? 'class="hoodie-crop"' : ""} loading="lazy"></span>`;
+      ? `<span class="card-pic"><img src="${A}crew-grey.png" alt="" data-flat></span>`
+      : `<span class="card-pic"><img src="${p.img}" alt="" class="${p.crop ? "hoodie-crop" : p.cover ? "cover" : ""}" loading="lazy"></span>`;
     let prices;
     if (p.sale) prices = `<span class="now">${p.sale.now} <s>${p.sale.was}</s></span><span class="promo-code">${p.sale.code}</span>`;
     else if (p.was) prices = `<span class="member">${p.member} <small>Member</small></span><span><s>${p.was}</s> ${p.price} <small class="nm">Non-member</small></span>`;
@@ -689,7 +695,7 @@
     else if (p.sale) cta = `<button class="card-cta" data-qs="${i}"><span>Quick Shop</span><span class="aside"><span>${p.sale.now}</span><s>${p.sale.was}</s></span></button>`;
     else cta = `<button class="card-cta" data-qs="${i}"><span>Quick Shop</span><span class="aside">From ${p.member}</span></button>`;
     return `<article class="card">
-      <div class="card-img" ${p.soldout ? "" : `data-qs="${i}"`}>
+      <div class="card-img${p.cover ? " full" : ""}" ${p.soldout ? "" : `data-qs="${i}"`}>
         ${p.tag ? `<p class="card-tag">${p.tag}</p>` : ""}
         ${pic}
         <button class="card-heart" aria-label="Save ${p.name}">${HEART_CARD}</button>
@@ -709,6 +715,30 @@
       <p class="eyebrow">Membership</p>
       <div class="promo-body"><h2>Members save 10% on all eligible items, every day.</h2><a class="btn-outline" href="#">Join To Save</a></div>
     </article>` + PRODUCTS.map(cardHTML).join("");
+  /* Letter Bundle: the same flat image as its PDP (crew + hat drawn into one
+     square, the hat's white backdrop keyed out), so it zooms as one photo */
+  const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = src; });
+  Promise.all([loadImg(A + "crew-grey.png"), loadImg(A + "hat-orange.png")]).then(([crew, hat]) => {
+    const N = 1200, c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, N, N);
+    const place = (img, l, t, w, h) => {
+      const k = Math.min(w * N / img.width, h * N / img.height), dw = img.width * k, dh = img.height * k;
+      x.drawImage(img, l * N + (w * N - dw) / 2, t * N + (h * N - dh) / 2, dw, dh);
+    };
+    place(crew, .01, .02, .74, .74);
+    const hc = document.createElement("canvas"); hc.width = hat.width; hc.height = hat.height;
+    const hx = hc.getContext("2d"); hx.drawImage(hat, 0, 0);
+    const d = hx.getImageData(0, 0, hc.width, hc.height), px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const m = Math.min(px[i], px[i + 1], px[i + 2]);
+      if (m > 238) px[i + 3] = Math.round(255 * (255 - m) / 17);
+    }
+    hx.putImageData(d, 0, 0);
+    place(hc, .44, .50, .46, .46);
+    const flat = c.toDataURL("image/jpeg", .92);
+    grid.querySelectorAll("img[data-flat]").forEach(im => im.src = flat);
+  });
   grid.querySelectorAll(".card-heart").forEach(h => h.onclick = e => { e.stopPropagation(); h.classList.toggle("is-saved"); });
   grid.querySelectorAll("[data-qs]").forEach(el => el.addEventListener("click", e => {
     if (e.target.closest(".card-heart")) return;
@@ -718,19 +748,12 @@
     const a = b.querySelector(".aside"); a.textContent = "We’ll email you"; setTimeout(() => a.textContent = "Notify Me", 1600);
   });
 
-  /* ================= Sort ================= */
+  /* ================= Sort (system dropdown) ================= */
   const SORTS = ["Featured", "Newest", "Best Sellers", "Price: Low to High", "Price: High to Low"];
-  let sortI = 0;
-  const sortMenu = $("#sortMenu"), sortBtn = $("#sortBtn");
-  function renderSort() {
-    sortMenu.innerHTML = SORTS.map((s, i) => `<button role="menuitemradio" aria-checked="${i === sortI}" data-i="${i}">${s}</button>`).join("");
-    $("#sortVal").textContent = `( ${SORTS[sortI]} )`;
-  }
-  renderSort();
-  const setSortOpen = o => { sortMenu.classList.toggle("is-open", o); sortBtn.setAttribute("aria-expanded", o); };
-  sortBtn.onclick = e => { e.stopPropagation(); setSortOpen(!sortMenu.classList.contains("is-open")); };
-  sortMenu.onclick = e => { const b = e.target.closest("button"); if (!b) return; sortI = +b.dataset.i; renderSort(); setSortOpen(false); };
-  document.addEventListener("click", e => { if (!e.target.closest("#sortMenu")) setSortOpen(false); });
+  const sortSelect = $("#sortSelect");
+  sortSelect.innerHTML = SORTS.map(s => `<option>${s}</option>`).join("");
+  sortSelect.onchange = () => $("#sortVal").textContent = `( ${sortSelect.value} )`;
+  const setSortOpen = () => {};
 
   /* ================= Drawers ================= */
   const scrim = $("#scrim");
@@ -759,8 +782,8 @@
     ["Size", ["XS", "S", "M", "L", "XL", "2XL"]],
   ];
   const fBody = $("#filtersBody");
-  fBody.innerHTML = GROUPS.map(([g, opts], gi) => `<div class="fgroup ${gi < 3 ? "is-open" : ""}">
-      <button class="fgroup-head eyebrow" aria-expanded="${gi < 3}">${g}${PLUSMINUS}</button>
+  fBody.innerHTML = GROUPS.map(([g, opts], gi) => `<div class="fgroup ${gi === 0 ? "is-open" : ""}">
+      <button class="fgroup-head eyebrow" aria-expanded="${gi === 0}">${g}${PLUSMINUS}</button>
       <div class="fgroup-body"><div><div class="fgroup-list">${opts === "range"
         ? `<div class="frange"><label for="pmin">Min</label><input id="pmin" inputmode="numeric" placeholder="$0"></div><div class="frange"><label for="pmax">Max</label><input id="pmax" inputmode="numeric" placeholder="$200"></div>`
         : opts.map(o => `<label class="fcheck"><input type="checkbox" value="${o}"><span class="check"></span><span>${o}</span></label>`).join("")}
@@ -778,13 +801,16 @@
     $("#filterCount").textContent = `( ${n} )`;
     $("#controls").classList.toggle("is-filtered", n > 0);
     $("#results").textContent = n ? "12 Results" : "48 Results";
+    grid.classList.toggle("is-filtered", n > 0);
   }
   function countChecked() {
     let n = fBody.querySelectorAll("input[type=checkbox]:checked").length;
     if ($("#pmin").value || $("#pmax").value) n++;
     return n;
   }
-  $("#filterBtn").onclick = e => { showDrawer($("#filters"), e.currentTarget); requestAnimationFrame(raise); };
+  // Each time the panel opens, only Brand is expanded
+  const resetGroups = () => fBody.querySelectorAll(".fgroup").forEach((g, gi) => { g.classList.toggle("is-open", gi === 0); g.firstElementChild.setAttribute("aria-expanded", gi === 0); });
+  $("#filterBtn").onclick = e => { resetGroups(); showDrawer($("#filters"), e.currentTarget); requestAnimationFrame(raise); };
   $("#applyFilters").onclick = () => { setApplied(countChecked()); closeDrawer(); };
   const clearAll = () => { fBody.querySelectorAll("input[type=checkbox]").forEach(c => c.checked = false); $("#pmin").value = $("#pmax").value = ""; };
   $("#clearFilters").onclick = clearAll;
@@ -907,7 +933,7 @@
     const k = ["standard", "filters", "filtered", "quickshop", "quickshop-bundle", "quickshop-bundle-simple"].includes(key) ? key : "standard";
     $("#stateSelect").value = k;
     closeDrawer(); clearAll(); setApplied(0);
-    if (k === "filters") { presetFilters(); showDrawer($("#filters")); requestAnimationFrame(raise); }
+    if (k === "filters") { resetGroups(); presetFilters(); showDrawer($("#filters")); requestAnimationFrame(raise); }
     if (k === "filtered") { presetFilters(); setApplied(countChecked()); }
     if (k === "quickshop") openQuick(3);
     if (k === "quickshop-bundle") openQuick(4);
