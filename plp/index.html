@@ -425,7 +425,7 @@
     .compliance ul { flex-wrap: wrap; gap: 12px 20px; }
     .acct-greet { display: none !important; }
     .tiles { --cards: 3; }
-    .arrows { display: none; }
+    .arrows { opacity: 1; } /* touch screens: no hover, so the arrows always show (Figma Mobile PLP) */
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 10px; padding-bottom: 60px; } /* mobile: 40px between rows, 10px between columns */
     /* Touch cards: CTA always exposed under the meta (Figma 398:49844) */
     .card-foot { height: auto; overflow: visible; }
