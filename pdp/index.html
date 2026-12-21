@@ -6,6 +6,7 @@
 <title>Princeton University Store — Product Detail Prototype</title>
 <link rel="stylesheet" href="https://use.typekit.net/fap1qtu.css">
 <link rel="stylesheet" href="../assets/fonts/cheltenham.css">
+<link rel="stylesheet" href="../assets/proto.css">
 <style>
   /* Fonts: Acumin VF and ITC Cheltenham Std load from fonts installed on this
      Mac, same as the homepage prototype. A shared build needs an Adobe Fonts
@@ -402,15 +403,6 @@
   .compliance ul { display: flex; gap: 25px; align-items: center; }
   .compliance li:last-child a { display: flex; gap: 6px; align-items: center; }
 
-  /* ---------- Prototype state switcher (not part of the design) ---------- */
-  .proto {
-    position: fixed; left: 16px; bottom: 16px; z-index: 80;
-    display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px;
-    background: rgba(10,10,10,.88); color: var(--white); backdrop-filter: blur(8px);
-    font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
-  }
-  .proto select { background: var(--white); color: var(--black); border: 0; height: 28px; padding: 0 8px 1px; font-size: 13px; letter-spacing: 0; text-transform: none; cursor: pointer; }
-
   /* ---------- Smaller screens ---------- */
   @media (max-width: 1100px) {
     .pdp { padding: 0 var(--pad) 60px; }
@@ -459,6 +451,9 @@
   @media (max-width: 600px) {
     .price-row { gap: 5px; }
     .price-box { gap: 6px; padding: 5px 8px 15px; }
+    /* Footer stacks to one column so long links never push the page sideways */
+    .footer-main { grid-template-columns: minmax(0, 1fr); }
+    .signup { grid-column: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
@@ -571,8 +566,8 @@
   </div>
 </footer>
 
-<label class="proto" title="Prototype only: switch between the designed states">
-  State
+<div class="proto" title="Prototype only: switch pages and designed states">
+  <label class="proto-field"><span>State</span>
   <select id="stateSelect">
     <option value="standard">Standard</option>
     <option value="sale">Sale</option>
@@ -584,8 +579,8 @@
     <option value="personalization">Personalization</option>
     <option value="personalization-multi">Personalization, multi-field</option>
     <option value="signed-in">Signed in (member)</option>
-  </select>
-</label>
+  </select></label>
+</div>
 
 <script>
 (() => {
@@ -1127,5 +1122,6 @@
   load(param);
 })();
 </script>
+<script src="../assets/proto.js"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+/* Prototype controls (not part of the design): page + state pickers, bottom-left */
+.proto {
+  position: fixed; left: 16px; bottom: 16px; z-index: 90;
+  display: flex; align-items: center; gap: 16px; padding: 8px 10px 8px 14px;
+  background: rgba(10,10,10,.88); color: #fff; backdrop-filter: blur(8px);
+  font-family: var(--sans); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: .1em; text-transform: uppercase;
+}
+.proto-field { display: flex; align-items: center; gap: 10px; }
+.proto select {
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: 0;
+  height: 28px; padding: 0 36px 1px 10px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M0 5h10M5 0v10' stroke='%230a0a0a' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 14px center / 10px 10px;
+  color: #0a0a0a; font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none;
+}
+@media (max-width: 600px) {
+  .proto { left: 10px; right: 10px; bottom: 10px; gap: 10px; padding: 6px 8px; font-size: 10px; }
+  .proto-field { flex: 1 1 0; min-width: 0; gap: 6px; }
+  .proto select { flex: 1 1 0; min-width: 0; width: 100%; padding-right: 30px; background-position: right 10px center; }
+}
