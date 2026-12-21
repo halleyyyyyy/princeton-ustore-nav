@@ -516,8 +516,11 @@
   .bmod-toggle {
     position: relative; display: inline-flex; align-items: center; height: 20px; padding: 0 5px;
     background: var(--white); color: var(--black); font-size: 14px; line-height: 1; white-space: nowrap;
-    transition: background-color .4s var(--soft);
+    transition: background-color .4s var(--soft), height .55s var(--soft), padding .55s var(--soft), font-size .55s var(--soft);
   }
+  /* Hover (Figma 412:60998): the + grows into a 20px-padded orange button, 18px label, 20px before the + */
+  .bmod.is-hover .bmod-toggle, .bmod-toggle:focus-visible { height: 63px; padding: 0 20px; font-size: 18px; }
+  .bmod.is-hover .bmod-label, .bmod-toggle:focus-visible .bmod-label { margin-right: 20px !important; }
   .bmod-label { display: inline-block; width: 0; overflow: hidden; opacity: 0; margin-right: 0; padding-bottom: 2px; transition: width .55s var(--soft), margin .55s var(--soft), opacity .4s var(--soft); }
   .bmod-toggle svg { flex: none; transition: transform .55s var(--soft); }
   .bmod.is-hover .bmod-toggle, .bmod-toggle:focus-visible { background: var(--orange); }
@@ -526,8 +529,8 @@
   .bmod.is-open .bmod-label { width: 0; margin-right: 0; opacity: 0; }
   .bmod.is-open .bmod-toggle svg { transform: rotate(45deg); }
   @media (hover: hover) {
-    .bmod:not(.is-open) .bmod-toggle:hover { background: var(--orange); }
-    .bmod:not(.is-open) .bmod-toggle:hover .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
+    .bmod:not(.is-open) .bmod-toggle:hover { background: var(--orange); height: 63px; padding: 0 20px; font-size: 18px; }
+    .bmod:not(.is-open) .bmod-toggle:hover .bmod-label { width: var(--lw); margin-right: 20px; opacity: 1; }
     .bmod.is-open .bmod-toggle:hover { background: var(--orange); }
   }
   .bmod-panel {
@@ -596,8 +599,9 @@
     .bmod-prices .m b { font-size: 16px; }
     .bmod-cta { align-self: stretch; font-size: 16px; }
     .bmod-media { padding: 20px; }
-    .bmod-toggle { display: none; } /* no What’s Included on phones: Shop The Bundle leads to the full list */
-    .bmod-label, .bmod.is-open .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
+    /* Phones: no hover, so the CTA shows in its full orange state and opens the What’s Included drawer (Figma 412:61898) */
+    .bmod-toggle, .bmod-toggle:hover { height: 50px; padding: 0 15px 2px; font-size: 16px; background: var(--orange); transition: none; }
+    .bmod-label, .bmod.is-open .bmod-label, .bmod-toggle:hover .bmod-label { width: var(--lw); margin-right: 15px; opacity: 1; transition: none; }
     .bmod.is-open .bmod-toggle svg { transform: none; }
     .bmod-panel { display: none; }
   }
@@ -1128,8 +1132,12 @@
   bScroll.addEventListener("scroll", syncMore, { passive: true });
   addEventListener("resize", syncMore);
   $("#bmodMore").onclick = () => bScroll.scrollBy({ top: bScroll.clientHeight * .6, behavior: "smooth" });
-  const measureLabel = () => { const l = bmod.querySelector(".bmod-label"); bmod.style.setProperty("--lw", l.scrollWidth + "px"); };
-  measureLabel(); document.fonts?.ready.then(measureLabel);
+  // Label width at the size it opens to (18px desktop hover, 16px phones); text scales with font size
+  const measureLabel = () => {
+    const l = bmod.querySelector(".bmod-label"), now = parseFloat(getComputedStyle(l).fontSize);
+    bmod.style.setProperty("--lw", Math.ceil(l.scrollWidth * (phone.matches ? 16 : 18) / now) + "px");
+  };
+  measureLabel(); document.fonts?.ready.then(measureLabel); phone.addEventListener("change", measureLabel);
   function setBundleOpen(on) {
     if (on) { bScroll.scrollTop = 0; requestAnimationFrame(syncMore); }
     bmod.classList.toggle("is-open", on); bmod.classList.remove("is-hover");
