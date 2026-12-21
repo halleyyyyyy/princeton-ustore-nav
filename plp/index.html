@@ -377,7 +377,7 @@
   .size:hover { border-color: var(--grey); }
   .size[aria-pressed="true"] { background: var(--peach); border-color: var(--orange); }
   /* ATB: in the flow while it fits, pinned to the panel's bottom edge once the content scrolls */
-  .qs-atb { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 12px; margin: 0 -20px -10px; padding: 0 20px 10px; background: var(--white); }
+  .qs-atb { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: 0 -20px -10px; padding: 0 20px 10px; background: var(--white); }
   .qs-atb.is-stuck { padding-top: 15px; padding-bottom: 15px; box-shadow: 0 -1px 0 var(--dark-cream); }
   .qs-atb .btn-primary { flex: 1 1 0; }
   .qs-atb .btn-icon { height: 50px; }
@@ -710,7 +710,6 @@
     else prices = `<span class="member">${p.member} <small>Member</small></span><span>${p.price} <small class="nm">Non-member</small></span>`;
     let cta;
     if (p.soldout) cta = `<button class="card-cta is-out" data-notify><span>Sold Out</span><span class="aside">Notify Me</span></button>`;
-    else if (p.bundle) cta = `<button class="card-cta" data-qs="${i}"><span class="lbl-d">What’s Included</span><span class="aside">${p.sub.replace("items", "Items")}</span></button>`;
     else if (p.sale) cta = `<button class="card-cta" data-qs="${i}"><span>Quick Shop</span><span class="aside"><span>${p.sale.now}</span><s>${p.sale.was}</s></span></button>`;
     else cta = `<button class="card-cta" data-qs="${i}"><span>Quick Shop</span><span class="aside">From ${p.member}</span></button>`;
     return `<article class="card">
