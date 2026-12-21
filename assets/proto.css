@@ -17,3 +17,13 @@
   .proto-field { flex: 1 1 0; min-width: 0; gap: 6px; }
   .proto select { flex: 1 1 0; min-width: 0; width: 100%; padding-right: 30px; background-position: right 10px center; }
 }
+/* Drag handle: move the bar out of the way (position remembered across pages) */
+.proto-grip {
+  display: grid; place-items: center; width: 14px; height: 28px; margin: 0 -6px 0 -6px; padding: 0;
+  border: 0; background: none; color: rgba(255,255,255,.55); cursor: grab; touch-action: none;
+}
+.proto-grip:hover { color: #fff; }
+.proto.is-dragging, .proto.is-dragging .proto-grip { cursor: grabbing; user-select: none; }
+.proto-grip svg { width: 6px; height: 14px; fill: currentColor; }
+.proto.is-placed { bottom: auto; }
+@media (min-width: 601px) { .proto.is-placed { right: auto; } }
