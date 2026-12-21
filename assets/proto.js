@@ -1,6 +1,6 @@
 /* Prototype only: adds a Page picker to the bottom-left prototype bar */
 (() => {
-  const PAGES = [["Homepage", "homepage"], ["Product listing", "plp"], ["Product detail", "pdp"]];
+  const PAGES = [["Homepage", "homepage"], ["Category landing", "clp"], ["Product listing", "plp"], ["Product detail", "pdp"]];
   const here = location.pathname.split("/").filter(s => s && s !== "index.html").pop();
   let bar = document.querySelector(".proto");
   if (!bar) { bar = document.createElement("div"); bar.className = "proto"; document.body.appendChild(bar); }
