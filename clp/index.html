@@ -818,7 +818,7 @@
       ? `<span class="card-pic"><img src="${A}crew-grey.png" alt="" data-flat></span>`
       : `<span class="card-pic"><img src="${p.img}" alt="" class="${p.crop ? "hoodie-crop" : p.cover ? "cover" : ""}" loading="lazy"></span>`;
     let prices;
-    if (p.sale) prices = `<span class="now">${p.sale.now} <s>${p.sale.was}</s></span><span class="promo-code">${p.sale.code}</span>`;
+    if (p.sale) prices = `<span class="now">${p.sale.now} <s>${p.sale.was}</s></span>`;
     else if (p.was) prices = `<span class="member">${p.member} <small>Member</small></span><span><s>${p.was}</s> ${p.price} <small class="nm">Non-member</small></span>`;
     else prices = `<span class="member">${p.member} <small>Member</small></span><span>${p.price} <small class="nm">Non-member</small></span>`;
     let cta;
