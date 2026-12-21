@@ -458,6 +458,7 @@
   /* Small phones: keep member + non-member prices on one line inside 20px margins */
   @media (max-width: 600px) {
     .price-row { gap: 5px; }
+    .card-prices .nm { display: none; } /* phone cards drop the "Non-member" label so prices sit on one line */
     .price-box { gap: 6px; padding: 5px 8px 15px; }
     /* Footer stacks to one column so long links never push the page sideways */
     .footer-main { grid-template-columns: minmax(0, 1fr); }
@@ -1079,7 +1080,7 @@
       <div class="card-meta">
         <a href="#" class="card-name">${name}</a>
         <div class="card-foot">
-          <div class="card-prices"><span class="member">${member} <small>Member</small></span>${upsell ? `<span style="padding-left:5px">${price}</span>` : `<span>${price} <small>Non-member</small></span>`}</div>
+          <div class="card-prices"><span class="member">${member} <small>Member</small></span>${upsell ? `<span style="padding-left:5px">${price}</span>` : `<span>${price} <small class="nm">Non-member</small></span>`}</div>
           <p class="small muted">${sub}</p>
           ${upsell ? `<button class="card-cta center"><span>Add To Bag</span><span>—</span><span>${S.member ? member : price}</span></button>` : `<button class="card-cta"><span>Quick Shop</span><span>From ${member}</span></button>`}
         </div>

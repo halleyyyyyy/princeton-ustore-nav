@@ -201,12 +201,14 @@
     display: flex; gap: var(--tile-gap);
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad);
-    container-type: inline-size; --cards: 6; --bleed: 70px; --tile-gap: 10px;
+    --cards: 6; --bleed: 70px; --tile-gap: 10px;
   }
   .tiles::-webkit-scrollbar { display: none; }
-  .tile { flex: 0 0 calc((100cqw + var(--pad) - var(--bleed) - var(--cards) * var(--tile-gap)) / var(--cards)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
-  .tile-img { aspect-ratio: 1; background: #f5f3f0; padding: 20px; border: 1px solid transparent; transition: padding .45s var(--ease), border-color .25s var(--ease); }
-  .tile-img img { width: 100%; height: 100%; object-fit: contain; }
+  .tile { flex: 0 0 calc((100% + var(--pad) - var(--bleed) - var(--cards) * var(--tile-gap)) / var(--cards)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+  /* Square from aspect-ratio alone; the picture sits absolutely inside (iPhone Safari won't resolve height: 100% against an aspect-ratio height) */
+  .tile-img { position: relative; aspect-ratio: 1; background: #f5f3f0; border: 1px solid transparent; transition: border-color .25s var(--ease); }
+  .tile-pic { position: absolute; inset: 20px; display: block; transition: inset .45s var(--ease); }
+  .tile-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .tile[aria-current="true"] .tile-img { border-color: var(--orange); }
   /* A smaller cousin of the homepage label: 18px Medium, arrow slides in from the left */
   .tile-meta { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; line-height: 1; padding-bottom: 3px; }
@@ -216,7 +218,7 @@
     transition: opacity .25s var(--ease), transform .4s var(--ease);
   }
   @media (hover: hover) {
-    .tile:hover .tile-img { padding: 12px; }
+    .tile:hover .tile-pic { inset: 12px; }
     .tile:hover .tile-meta svg { opacity: 1; transform: translate(0, 1.5px); }
   }
 
@@ -450,7 +452,7 @@
     .cat-head h1 { font-size: 24px; }
     .arrows { display: none; } /* phones: swipe the tiles, no arrows */
     .tile-meta { font-size: 14px; font-weight: 400; }
-    .tile-img { padding: 12px; }
+    .tile-pic { inset: 12px; }
     .controls { font-size: 12px; }
     .grid { padding-top: 20px; }
     .card-meta, .card-foot { font-size: 14px; }
@@ -649,7 +651,7 @@
   /* ================= Category carousel ================= */
   const CATS = [["All Sweatshirts", "all"], ["Crewnecks", "crewnecks"], ["Hoodies", "hoodies"], ["Fleece", "fleece"], ["Quarter Zips", "quarter-zips"], ["Full Zips", "full-zips"], ["Vests", "vests"]];
   const tiles = $("#tiles");
-  tiles.innerHTML = CATS.map(([n, k], i) => `<a class="tile" href="#" ${i === 0 ? 'aria-current="true"' : ""}><div class="tile-img"><img src="assets/cat-${k}.png" alt=""></div><div class="tile-meta"><span>${n}</span>${ARROW}</div></a>`).join("");
+  tiles.innerHTML = CATS.map(([n, k], i) => `<a class="tile" href="#" ${i === 0 ? 'aria-current="true"' : ""}><div class="tile-img"><span class="tile-pic"><img src="assets/cat-${k}.png" alt=""></span></div><div class="tile-meta"><span>${n}</span>${ARROW}</div></a>`).join("");
   tiles.querySelectorAll(".tile").forEach(t => t.addEventListener("click", e => {
     e.preventDefault();
     tiles.querySelectorAll(".tile").forEach(o => o.removeAttribute("aria-current"));
