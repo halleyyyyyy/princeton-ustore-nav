@@ -236,14 +236,12 @@
      The wordmark sits in the nav in full black from the start; no Est. 1905,
      no big logo row, no hover motion. */
   @media (max-width: 600px) {
-    :root { --pad: 20px; --nav-h: 54px; --logo-row-h: 0px; }
-    .nav { padding: 15px var(--pad); border-bottom-color: transparent !important; }
+    /* Same nav and wordmark size as the other pages on phones (60px nav, 188px wordmark) */
+    :root { --pad: 20px; --logo-row-h: 0px; }
+    .nav { padding: 10px var(--pad); border-bottom-color: transparent !important; }
     .est, .logo-row { display: none; }
     .brand { height: auto; }
-    .wordmark { gap: 6.18px; pointer-events: auto; }
-    .navlogo-line { height: 8.91px; }
-    .navlogo-line-1 { width: 125.89px; }
-    .navlogo-line-2 { width: 150.37px; }
+    .wordmark { gap: 7.725px; pointer-events: auto; }
     .ltr { transform: none !important; transition: none; }
     .ltr.is-muted { fill: var(--black); }
     .hero, body.banner-closed .hero { height: auto; min-height: 0; padding: 0 var(--pad) 20px; }
