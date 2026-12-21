@@ -657,25 +657,29 @@
   const HOODIE_COLORS = [{ name: "Orange", img: A + "hoodie-orange.png" }, { name: "Black", img: A + "hoodie-black.png" }];
   const SIZES = ["S", "M", "L", "XL", "2XL"];
   const STD = { name: "The Standards Hooded Sweatshirt", img: A + "hoodie-orange.png", crop: true, member: "$40.50", price: "$45", sub: "2 Colors", colors: HOODIE_COLORS };
+  // First row shows one product per card state: best seller, sale, sold out.
+  // Quick-shop states open items 3, 4 and 9, so keep those indexes stable.
+  const MOCK = { name: "Women's Mockneck Arch Princeton", img: A + "mockneck-black.jpg", member: "$64.80", price: "$72", sub: "Black", colors: [{ name: "Black", img: A + "mockneck-black.jpg" }] };
+  const TIGER = { name: "Barbarian Heyday Tiger Sweater", img: A + "tiger-sweater-black.jpg", member: "$126", price: "$140", sub: "Black", colors: [{ name: "Black", img: A + "tiger-sweater-black.jpg" }] };
   const PRODUCTS = [
     { ...STD, tag: "Best Seller" },
-    { ...STD, tag: "Sale", sale: { now: "$20", was: "$40", code: "50% off with code WELCOME" } },
-    { ...STD, tag: "Sold Out", soldout: true },
+    { ...MOCK, tag: "Sale", sale: { now: "$36", was: "$72", code: "50% off with code WELCOME" } },
+    { ...TIGER, tag: "Sold Out", soldout: true },
     { name: "1991 Shield Hooded Sweatshirt", img: A + "hoodie-black.png", member: "$103.50", price: "$115", sub: "2 Colors", tag: "Best Seller",
       colors: [{ name: "Black", img: A + "hoodie-black.png" }, { name: "Navy", img: A + "hoodie-navy.png" }] },
     { name: "The Letter Bundle", bundle: "letter", tag: "Bundle & Save", member: "$112", was: "$140", price: "$126", sub: "2 items" },
     { name: "Chenille 1991 Crew Sweatshirt", img: A + "crew-grey.png", member: "$58.50", price: "$65", sub: "2 Colors",
       colors: [{ name: "Grey", img: A + "crew-grey.png" }, { name: "Black", img: A + "crew-black.png" }] },
-    { name: "Women's Mockneck Arch Princeton", img: A + "mockneck-black.jpg", member: "$64.80", price: "$72", sub: "Black", colors: [{ name: "Black", img: A + "mockneck-black.jpg" }] },
-    { name: "Barbarian Heyday Tiger Sweater", img: A + "tiger-sweater-black.jpg", member: "$126", price: "$140", sub: "Black", colors: [{ name: "Black", img: A + "tiger-sweater-black.jpg" }] },
     { name: "League Women's Highland Quilted 1/4 Zip", img: A + "quilted-zip-dew.jpg", member: "$85.50", price: "$95", sub: "Dew", colors: [{ name: "Dew", img: A + "quilted-zip-dew.jpg" }] },
-    { name: "The Graduation Party Pack", bundle: "party", tag: "Bundle & Save", member: "$126", price: "$140", sub: "5 items", img: A + "grad.png", cover: true },
     { ...STD },
     { name: "Chenille 1991 Crew Sweatshirt", img: A + "crew-black.png", member: "$58.50", price: "$65", sub: "2 Colors",
       colors: [{ name: "Black", img: A + "crew-black.png" }, { name: "Grey", img: A + "crew-grey.png" }] },
+    { name: "The Graduation Party Pack", bundle: "party", tag: "Bundle & Save", member: "$126", price: "$140", sub: "5 items", img: A + "grad.png", cover: true },
     { name: "1991 Shield Hooded Sweatshirt", img: A + "hoodie-navy.png", member: "$103.50", price: "$115", sub: "2 Colors",
       colors: [{ name: "Navy", img: A + "hoodie-navy.png" }, { name: "Black", img: A + "hoodie-black.png" }] },
     { ...STD },
+    { ...TIGER },
+    { ...MOCK },
     { ...STD, tag: "Best Seller" },
   ];
   const LETTER_ITEMS = [
