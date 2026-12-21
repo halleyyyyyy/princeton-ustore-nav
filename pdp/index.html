@@ -287,8 +287,9 @@
   @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } }
 
   /* Personalization */
-  .perso { display: flex; gap: 12px; align-items: stretch; }
-  .perso-fields { flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; }
+  .perso { display: flex; gap: 10px; align-items: stretch; } /* two 50% halves, lining up with the option buttons above */
+  .perso > * { flex: 0 0 calc(50% - 5px); min-width: 0; }
+  .perso-fields { display: flex; flex-direction: column; gap: 14px; }
   .input-wrap { display: flex; flex-direction: column; gap: 5px; }
   .input {
     position: relative; display: flex; align-items: center; height: 50px;
@@ -371,7 +372,7 @@
     .card-cta:hover { background: var(--orange); color: var(--black); }
     .card-cta:hover span + span { opacity: 1; }
   }
-  .upsell { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 20px; padding-top: 20px; }
+  .upsell { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: 20px; }
 
   /* ---------- Recirculation ---------- */
   .recirc { padding: 60px var(--pad); display: flex; flex-direction: column; gap: 30px; }
@@ -421,6 +422,7 @@
     .title { font-size: 32px; }
     .options:not(.stack) { flex-direction: column; }
     .perso { flex-direction: column; }
+    .perso > * { flex: none; }
     .grid4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .upsell { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .footer-main { grid-template-columns: 1fr 1fr; row-gap: 60px; }
@@ -438,11 +440,14 @@
     .pdp { padding-bottom: 0; }
     .acc.static { padding-bottom: 30px; }
     .recirc { padding-top: 0; gap: 20px; }
-    .grid4, .upsell { gap: 30px 10px; }
+    .grid4, .upsell { gap: 40px 10px; }
     /* Touch cards: CTA always exposed under the meta */
     .card-foot { height: auto; overflow: visible; }
+    .card-meta { flex: 1 1 auto; padding-right: 0; }
+    .card-foot { flex: 1 1 auto; margin-right: 0; padding-right: 0; }
+    .card-cta { margin-top: auto; } /* CTAs in the same row sit on one line */
     .card-prices { flex-wrap: wrap; row-gap: 5px; }
-    .card-cta { position: static; transform: none; height: 50px; padding: 0 10px 3px; justify-content: center; font-size: 16px; margin-top: 0; }
+    .card-cta { position: static; transform: none; height: 50px; padding: 0 10px 3px; justify-content: center; font-size: 16px; }
     .card-cta:not(.center) span + span { display: none; }
     .card-cta.center { gap: 10px; }
     .acct-greet { display: none !important; } /* mobile keeps the icon only */
@@ -787,7 +792,7 @@
       <div class="pricing">
         <div class="price-row">
           <div class="price-box member"><span class="price-big bold">${P.member}</span><span class="eyebrow">Member</span></div>
-          <div class="price-box regular is-off"><span class="price-big">${P.price}</span><span class="eyebrow">Non-member</span></div>
+          <div class="price-box regular"><span class="price-big">${P.price}</span><span class="eyebrow">Non-member</span></div>
         </div>
         <p class="small muted note">Your 10% member savings are applied. <a class="u-link" href="#">View membership</a></p>
       </div>`;
@@ -1062,7 +1067,7 @@
   addEventListener("scroll", () => { if (!stickyTick) { stickyTick = true; requestAnimationFrame(checkSticky); } }, { passive: true });
 
   /* ================= Cards ================= */
-  function card({ name, img, sub = "2 Colors", upsell = false, crop = false, member = "$40.50", price = "$45" }) {
+  function card({ name, img, sub = "Black", upsell = false, crop = false, member = "$40.50", price = "$45" }) {
     return `<article class="card">
       <div class="card-img">
         <span class="card-pic"><img src="${img}" alt="" ${crop ? 'class="hoodie-crop"' : ""} loading="lazy"></span>
@@ -1079,8 +1084,8 @@
     </article>`;
   }
   const RECIRC = [
-    { name: "The Standards Hooded Sweatshirt", img: "assets/hoodie-orange.png", crop: true },
-    { name: "Women's Mockneck Arch Princeton", img: "assets/mockneck-black.jpg", member: "$64.80", price: "$72" },
+    { name: "The Standards Hooded Sweatshirt", img: "assets/hoodie-orange.png", crop: true, sub: "Orange (+2 more)" },
+    { name: "Women's Mockneck Arch Princeton", img: "assets/mockneck-black.jpg", sub: "Black (+1 more)", member: "$64.80", price: "$72" },
     { name: "Barbarian Heyday Tiger Sweater", img: "assets/tiger-sweater-black.jpg", sub: "Black", member: "$126", price: "$140" },
     { name: "League Women's Highland Quilted 1/4 Zip", img: "assets/quilted-zip-dew.jpg", sub: "Dew", member: "$85.50", price: "$95" },
   ];
