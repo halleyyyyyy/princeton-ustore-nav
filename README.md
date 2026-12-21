@@ -41,7 +41,7 @@ Then open http://localhost:4173.
 `clp/` is the Tiger Shop landing page from the CLP frames in Figma, open at http://localhost:4173/clp/. It is generated from the built `plp/index.html`, so the grid, filters and quick shop stay identical to the PLP; only the hero, category cards and bundle module differ.
 
 - The hero pairs a black heading panel with a 16:9 photo spanning two columns; on mobile they stack.
-- The in-page bundle module spans the grid after the second row. On desktop the small + grows into "See What’s Included" on hover, and clicking it reveals the list over the photo (click × to close). On mobile See What’s Included shows as an orange button and opens the What’s Included drawer.
+- The in-page bundle module spans the grid after the second row. On desktop the small + grows into "See What’s Included" on hover, and clicking it reveals the list over the photo (click × to close). On mobile a small white “See What’s Included +” sits on the photo and opens the What’s Included drawer.
 - Extra states in the picker: `?state=bundle-hover` and `?state=bundle-open`.
 
 ## Homepage prototype

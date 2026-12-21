@@ -599,9 +599,9 @@
     .bmod-prices .m b { font-size: 16px; }
     .bmod-cta { align-self: stretch; font-size: 16px; }
     .bmod-media { padding: 20px; }
-    /* Phones: no hover, so the CTA shows in its full orange state and opens the What’s Included drawer (Figma 412:61898) */
-    .bmod-toggle, .bmod-toggle:hover { height: 50px; padding: 0 15px 2px; font-size: 16px; background: var(--orange); transition: none; }
-    .bmod-label, .bmod.is-open .bmod-label, .bmod-toggle:hover .bmod-label { width: var(--lw); margin-right: 15px; opacity: 1; transition: none; }
+    /* Phones (Figma 412:61826): small white "See What’s Included +" (22px tall, 14px text), opens the What’s Included drawer (412:61898) */
+    .bmod-toggle, .bmod-toggle:hover, .bmod-toggle:focus-visible { height: 22px; padding: 0 5px; font-size: 14px; background: var(--white); transition: none; }
+    .bmod-label, .bmod.is-open .bmod-label, .bmod-toggle:hover .bmod-label, .bmod-toggle:focus-visible .bmod-label { width: var(--lw); margin-right: 10px !important; opacity: 1; transition: none; }
     .bmod.is-open .bmod-toggle svg { transform: none; }
     .bmod-panel { display: none; }
   }
@@ -1135,7 +1135,7 @@
   // Label width at the size it opens to (18px desktop hover, 16px phones); text scales with font size
   const measureLabel = () => {
     const l = bmod.querySelector(".bmod-label"), now = parseFloat(getComputedStyle(l).fontSize);
-    bmod.style.setProperty("--lw", Math.ceil(l.scrollWidth * (phone.matches ? 16 : 18) / now) + "px");
+    bmod.style.setProperty("--lw", Math.ceil(l.scrollWidth * (phone.matches ? 14 : 18) / now) + "px");
   };
   measureLabel(); document.fonts?.ready.then(measureLabel); phone.addEventListener("change", measureLabel);
   function setBundleOpen(on) {
