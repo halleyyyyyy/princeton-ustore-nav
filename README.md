@@ -5,7 +5,9 @@ A working prototype of the site navigation from the Princeton U-Store web strate
 - **Desktop:** hover mega-menu with hover delay, a sliding underline, a shared member-offer strip, and a header that hides the logo row on scroll down and brings it back on scroll up.
 - **Mobile (under 1024px):** full-screen drawer with drill-down sub-menus.
 
-It's plain HTML/CSS/JS with no build step. Menu content lives in the `MENUS` array in `index.html`.
+It's plain HTML/CSS/JS with no build step. This navigation prototype lives at `nav.html`, and its menu content is in the `MENUS` array there.
+
+The root URL opens the product detail page (`pdp/`); use the Page picker in the bottom-left to switch pages.
 
 ## Run locally
 
