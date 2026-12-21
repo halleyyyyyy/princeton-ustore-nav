@@ -573,8 +573,8 @@
     .bmod-media, .bmod-copy { padding: 30px; }
     .bmod-copy h2 { font-size: 28px; }
   }
-  /* Mobile (Figma 412:61351 / 412:61826): hero and module stack; the toggle always
-     reads "See What's Included" and opens the bottom sheet (412:61898) */
+  /* Mobile (Figma 412:61351 / 412:61826): hero and module stack; the What's Included
+     toggle is left out on phones */
   @media (max-width: 600px) {
     .clp-hero { grid-template-columns: minmax(0, 1fr); }
     .clp-hero-copy { aspect-ratio: 2 / 1; justify-content: space-between; gap: 20px; padding: 20px; }
@@ -593,7 +593,7 @@
     .bmod-prices .m b { font-size: 16px; }
     .bmod-cta { align-self: stretch; font-size: 16px; }
     .bmod-media { padding: 20px; }
-    .bmod-toggle { height: 22px; }
+    .bmod-toggle { display: none; } /* no What’s Included on phones: Shop The Bundle leads to the full list */
     .bmod-label, .bmod.is-open .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
     .bmod.is-open .bmod-toggle svg { transform: none; }
     .bmod-panel { display: none; }
@@ -1173,7 +1173,7 @@
     if (k.startsWith("bundle-")) {
       requestAnimationFrame(() => bmod.scrollIntoView({ block: "center" }));
       if (k === "bundle-hover" && !phone.matches) bmod.classList.add("is-hover");
-      if (k === "bundle-open") { if (phone.matches) bToggle.click(); else setBundleOpen(true); }
+      if (k === "bundle-open" && !phone.matches) setBundleOpen(true);
     }
     if (k === "filters") { resetGroups(); presetFilters(); showDrawer($("#filters")); requestAnimationFrame(raise); }
     if (k === "filtered") { presetFilters(); setApplied(countChecked()); }
