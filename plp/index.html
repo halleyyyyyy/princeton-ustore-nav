@@ -415,12 +415,12 @@
     .acct-greet { display: none !important; }
     .tiles { --cards: 3; }
     .arrows { display: none; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 10px; padding-bottom: 60px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 60px; } /* mobile: 10px between cards both ways */
     /* Touch cards: CTA always exposed under the meta (Figma 398:49844) */
     .card-foot { height: auto; overflow: visible; }
     .card-prices { flex-wrap: wrap; row-gap: 5px; }
-    .card-meta { flex: 1 1 auto; }
-    .card-foot { flex: 1 1 auto; }
+    .card-meta { flex: 1 1 auto; padding-right: 0; }
+    .card-foot { flex: 1 1 auto; margin-right: 0; padding-right: 0; }
     .card-cta { margin-top: auto; }
     .card-cta { position: static; transform: none; height: 50px; padding: 0 10px 3px; justify-content: center; font-size: 16px; }
     .card-cta .aside { display: none; }
