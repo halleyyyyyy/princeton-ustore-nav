@@ -23,7 +23,7 @@ Then open http://localhost:4173.
 - The gallery sticks while the purchase column scrolls, and zooms toward the cursor on desktop hover.
 - Once Add To Bag scrolls off screen, a sticky add-to-bag bar slides in where the nav was.
 - Product cards slide their button up from below on hover.
-- A "State" picker in the bottom-left corner switches between the designed states: standard, sale, sold out (Notify Me opens the email field), select store, pickup unavailable, both bundles, and personalization (single and multi-field, with a live preview). Link to one with `?state=soldout` and so on.
+- A "State" picker in the bottom-left corner switches between the designed states: standard, sale, sold out (Notify Me opens the email field), select store, pickup unavailable, both bundles, personalization (single and multi-field, with a live preview), and signed in as a member (`?state=signed-in`: greeting in the header, member price applied everywhere). Link to one with `?state=soldout` and so on.
 
 ## Homepage prototype
 
