@@ -137,17 +137,15 @@
   .hero-copy h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.05; }
   .hero-copy p { margin: 0; }
 
-  /* CTA (outline → orange fill on hover) */
+  /* CTA (Figma 431:82883): white fill, 50px tall at every size → orange fill on hover */
   .cta {
     position: relative; z-index: 1; align-self: flex-start;
     display: inline-flex; align-items: center; justify-content: center;
-    height: 40px; padding: 0 20px 3px;
-    border: 1px solid var(--cta-border, rgba(255,255,255,.3));
-    color: var(--cta-ink, var(--white));
-    transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+    height: 50px; padding: 0 20px 3px;
+    background: var(--white); color: var(--black);
+    transition: background-color .25s var(--ease), color .25s var(--ease);
   }
-  .cta:hover { background: var(--orange); border-color: var(--orange); color: var(--black); }
-  .cta--dark { --cta-border: var(--dark-cream); --cta-ink: var(--black); }
+  .cta:hover { background: var(--orange); color: var(--black); }
 
   /* ---------- Everything below the hero ---------- */
   .content { position: relative; z-index: 2; background: var(--white); }
@@ -205,6 +203,12 @@
   .arrows button:disabled { opacity: .3; cursor: default; }
   .arrows svg { width: 20px; height: 20px; fill: currentColor; }
 
+  /* Placeholder for the rest of the page (Figma 374:23715): full-width photo, 20% shade, centred note */
+  .tbd { position: relative; height: 715px; display: grid; place-items: center; padding: 20px; overflow: hidden; color: var(--white); }
+  .tbd > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+  .tbd::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); }
+  .tbd p { position: relative; z-index: 1; margin: 0; font-size: 32px; line-height: 1.05; letter-spacing: .01em; text-align: center; }
+  @media (max-width: 600px) { .tbd { height: auto; aspect-ratio: 4 / 5; } .tbd p { font-size: 28px; } }
   /* Featured two-up */
   .feature { padding: 60px var(--pad); }
   .two-up { display: flex; gap: 107px; align-items: stretch; }
@@ -224,6 +228,7 @@
   /* ---------- Smaller screens ---------- */
   @media (max-width: 900px) {
     :root { --logo-row-h: 46px; --pad: 10px; }
+    .nav { grid-template-columns: auto 1fr; } /* with the links hidden, icons take the right column (as on the PDP) */
     .categories { display: none; }
     .menu-btn { display: grid; place-items: center; width: 17px; height: 17px; }
     .utility { gap: 20px; }
@@ -315,27 +320,12 @@
       </div>
     </section>
 
-    <section class="feature" aria-labelledby="feat-title">
-      <div class="two-up">
-        <div class="feature-copy">
-          <p class="eyebrow rule-label">Vintage</p>
-          <div class="feature-body">
-            <div>
-              <h2 id="feat-title">Princeton never goes out of style.</h2>
-              <p>Old School Princeton designs are back.</p>
-            </div>
-            <a class="cta cta--dark" href="#">Shop Vintage</a>
-          </div>
-          <p class="eyebrow rule-label rule-label--end" aria-hidden="true">Vintage</p>
-        </div>
-        <div class="feature-img">
-          <img src="assets/vintage.png" alt="Three friends in striped vintage rugby shirts laughing on a lawn" loading="lazy">
-          <button class="plus" aria-label="View products in this photo"><img src="assets/plus.svg" width="20" height="20" alt=""></button>
-        </div>
+    <section class="feature" aria-label="Remaining content to be decided">
+      <div class="tbd">
+        <img src="assets/vintage.png" alt="" loading="lazy">
+        <p>Remaining Content TBD</p>
       </div>
     </section>
-
-    <div class="spacer">More sections to come</div>
   </div>
 </main>
 
