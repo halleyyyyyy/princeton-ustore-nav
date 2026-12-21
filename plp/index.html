@@ -352,6 +352,7 @@
   .qs-track::-webkit-scrollbar { display: none; }
   .qs-slide { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; clip-path: inset(0 0 0 1px); }
   .qs-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .qs-slide img.cover { object-fit: cover; }
   .qs-slide.d1 img { transform: scale(1.9); transform-origin: 50% 38%; }
   .qs-slide.d2 img { transform: scale(2.4); transform-origin: 86% 86%; }
   .dots { display: flex; gap: 8px; justify-content: center; }
@@ -398,6 +399,24 @@
   .pitem > img { width: 50px; height: 50px; object-fit: contain; flex: none; }
   .pitem p + p { display: flex; gap: 10px; color: var(--grey); margin-top: 5px; }
   .pitem .bar { color: var(--dark-cream); }
+
+  /* Desktop quick shop (Figma 394:47484): gallery column + 363px details panel.
+     From 1101px the drawer's left edge lines up with the 2nd grid column, so it
+     spans the last 3 columns (1065px at 1440).                               */
+  @media (min-width: 601px) {
+    .quick { flex-direction: row; width: min(100%, 726px); }
+    .quick .qs-scroll { flex: 0 0 363px; }
+    .qs-media {
+      flex: 1 1 auto; min-width: 0; padding: 20px; border-right: 1px solid var(--dark-cream);
+      display: flex; flex-direction: column; align-items: center; overflow: hidden;
+    }
+    .qs-media .qs-gallery { width: min(100%, calc(100vh - 84px)); }
+    .qs-media .qs-track { height: auto; aspect-ratio: 1; }
+    .qs-inline { display: none; }
+  }
+  @media (min-width: 1101px) {
+    .quick { width: calc((100% - 2 * var(--pad) - 60px) * .75 + 40px + var(--pad)); }
+  }
 
   /* ---------- Smaller screens ---------- */
   @media (max-width: 1100px) {
@@ -464,6 +483,7 @@
     }
     .quick.is-open { transform: none; }
     .quick .qs-head { order: 0; }
+    .qs-media { display: none; } /* phones keep the gallery inside the sheet */
     .qs-track { height: 240px; }
     .qs-gallery { gap: 12px; }
     .qs { gap: 20px; }
@@ -604,6 +624,7 @@
 </aside>
 
 <aside class="drawer quick" id="quick" role="dialog" aria-modal="true" aria-label="Quick shop">
+  <div class="qs-media" id="qsMedia"></div>
   <div class="qs-scroll" id="qsScroll"><div class="qs" id="qs"></div></div>
 </aside>
 
@@ -724,6 +745,7 @@
     </article>` + PRODUCTS.map(cardHTML).join("");
   /* Letter Bundle: the same flat image as its PDP (crew + hat drawn into one
      square, the hat's white backdrop keyed out), so it zooms as one photo */
+  let FLAT = null;
   const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = src; });
   Promise.all([loadImg(A + "crew-grey.png"), loadImg(A + "hat-orange.png")]).then(([crew, hat]) => {
     const N = 1200, c = document.createElement("canvas"); c.width = c.height = N;
@@ -743,8 +765,10 @@
     }
     hx.putImageData(d, 0, 0);
     place(hc, .44, .50, .46, .46);
-    const flat = c.toDataURL("image/jpeg", .92);
+    const flat = FLAT = c.toDataURL("image/jpeg", .92);
     grid.querySelectorAll("img[data-flat]").forEach(im => im.src = flat);
+    // Quick shop may already be showing the bundle with the stand-in crew shot
+    if (Q && Q.bundle === "letter") { const im = document.querySelector("#qsMedia .qs-slide img"); if (im) im.src = flat; }
   });
   grid.querySelectorAll(".card-heart").forEach(h => h.onclick = e => { e.stopPropagation(); h.classList.toggle("is-saved"); });
   grid.querySelectorAll("[data-qs]").forEach(el => el.addEventListener("click", e => {
@@ -858,8 +882,30 @@
   }
   const head = (label = "") => `<div class="drawer-head qs-head"><p class="eyebrow">${label}</p><button class="drawer-x" data-close aria-label="Close quick shop">${X}</button></div>`;
 
+  const qsMedia = $("#qsMedia");
+  const gallery = (slides, extra = "") => `<div class="qs-gallery ${extra}"><div class="qs-track">${slides.map(([cl, s, img = ""]) => `<div class="qs-slide ${cl}"><img src="${s}" alt="" class="${img}"></div>`).join("")}</div>
+    <div class="dots">${slides.map((_, i) => `<button aria-label="Image ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div></div>`;
+  function wireGalleries(root) {
+    root.querySelectorAll(".qs-gallery").forEach(g => {
+      const track = g.querySelector(".qs-track"), dots = [...g.querySelector(".dots").children];
+      dots.forEach((d, i) => d.onclick = () => track.scrollTo({ left: i * track.clientWidth }));
+      track.addEventListener("scroll", () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, j) => d.setAttribute("aria-current", j === i));
+      }, { passive: true });
+    });
+  }
+  function mediaSlides(p) {
+    if (p.bundle === "letter") return [["", FLAT || A + "crew-grey.png"], ["", LETTER_ITEMS[0].colors[qsel.b[0]].img], ["", LETTER_ITEMS[1].colors[qsel.b[1]].img]];
+    if (p.bundle === "party") return [["", p.img, "cover"], ["d1", p.img, "cover"], ["d2", p.img, "cover"]];
+    const c = p.colors[qsel.color];
+    return [["", c.img], ["d1", c.img], ["d2", c.img]];
+  }
   function renderQuick() {
     const p = Q;
+    const keep = qsMedia.querySelector(".qs-track")?.scrollLeft || 0;
+    qsMedia.innerHTML = gallery(mediaSlides(p));
+    qsMedia.querySelector(".qs-track").scrollLeft = keep;
     quick.classList.toggle("qs-bundle", p.bundle === "letter");
     quick.classList.toggle("qs-party", p.bundle === "party");
     if (p.bundle === "letter") {
@@ -883,10 +929,7 @@
         <a class="u-link ink qs-more" href="../pdp/?state=bundle-simple">See Full Details</a>`;
     } else {
       const c = p.colors[qsel.color];
-      const slides = [["", c.img], ["d1", c.img], ["d2", c.img]];
-      qs.innerHTML = `<div class="qs-top">${head()}
-          <div class="qs-gallery"><div class="qs-track" id="qsTrack">${slides.map(([cl, s]) => `<div class="qs-slide ${cl}"><img src="${s}" alt=""></div>`).join("")}</div>
-          <div class="dots" id="qsDots">${slides.map((_, i) => `<button aria-label="Image ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div></div></div>
+      qs.innerHTML = `<div class="qs-top">${head()}${gallery(mediaSlides(p), "qs-inline")}</div>
         <div class="qs-title">${p.tag && p.tag !== "Sold Out" ? `<p class="tag">${p.tag}</p>` : ""}<h2>${p.name}</h2></div>
         ${p.sale ? `<div class="qs-sale"><b class="bold">${p.sale.now}</b><span class="qs-was">${p.sale.was}</span><span class="small muted">${p.sale.code}</span></div>` : priceRow(p.member, p.price)}
         <div class="field"><p class="small">Color: ${c.name}</p>
@@ -895,13 +938,8 @@
           <div class="sizes">${SIZES.map((s, j) => `<button class="size" data-s="${j}" aria-pressed="${j === qsel.size}">${s}</button>`).join("")}</div></div>
         ${atb(p.sale ? p.sale.now : p.price)}
         <a class="u-link ink qs-more" href="../pdp/">See Full Details</a>`;
-      const track = $("#qsTrack"), dots = [...$("#qsDots").children];
-      dots.forEach((d, i) => d.onclick = () => track.scrollTo({ left: i * track.clientWidth }));
-      track.addEventListener("scroll", () => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        dots.forEach((d, j) => d.setAttribute("aria-current", j === i));
-      }, { passive: true });
     }
+    wireGalleries(qsMedia); wireGalleries(qs);
     qs.querySelectorAll(".swatch").forEach(b => b.onclick = () => {
       if (b.dataset.b != null) qsel.b[+b.dataset.b] = +b.dataset.j; else qsel.color = +b.dataset.j;
       keepScroll(renderQuick);
