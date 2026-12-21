@@ -588,11 +588,13 @@
     .clp-hero-img { grid-column: auto; aspect-ratio: 2 / 1; }
     .clp .cat { padding-top: 20px; }
     .clp .cat-head { display: none; } /* phones: no arrows */
-    .bmod { display: flex; flex-direction: column; }
+    /* Phones (Figma 412:61826): full screen width, copy on top */
+    .bmod { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--pad)); }
     .bmod-copy { order: -1; padding: 20px; gap: 40px; }
     .bmod-copy .tag { font-size: 12px; }
-    .bmod-text { gap: 20px; }
+    .bmod-text { gap: 40px; } /* prices → Shop The Bundle */
     .bmod-text > div { gap: 10px; }
+    .bmod-prices { margin-top: 10px; } /* 20px under the description */
     .bmod-copy h2 { font-size: 28px; }
     .bmod-copy p { font-size: 16px; }
     .bmod-prices { gap: 15px; }
