@@ -436,7 +436,7 @@
     .bundle-item { gap: 16px; }
     .bundle-item > img { width: 110px; height: 110px; }
     /* Recirculation sits right under the accordions, like one container */
-    .pdp { padding-bottom: 30px; }
+    .pdp { padding-bottom: 0; }
     .recirc { padding-top: 0; gap: 20px; }
     .grid4, .upsell { gap: 30px 10px; }
     /* Touch cards: CTA always exposed under the meta */
@@ -1029,7 +1029,7 @@
   addEventListener("scroll", () => { if (!stickyTick) { stickyTick = true; requestAnimationFrame(checkSticky); } }, { passive: true });
 
   /* ================= Cards ================= */
-  function card({ name, img, sub = "2 Colors", upsell = false, crop = false }) {
+  function card({ name, img, sub = "2 Colors", upsell = false, crop = false, member = "$40.50", price = "$45" }) {
     return `<article class="card">
       <div class="card-img">
         <span class="card-pic"><img src="${img}" alt="" ${crop ? 'class="hoodie-crop"' : ""} loading="lazy"></span>
@@ -1038,16 +1038,22 @@
       <div class="card-meta">
         <a href="#" class="card-name">${name}</a>
         <div class="card-foot">
-          <div class="card-prices"><span class="member">$40.50 <small>Member</small></span>${upsell ? `<span style="padding-left:5px">$45</span>` : `<span>$45 <small>Non-member</small></span>`}</div>
+          <div class="card-prices"><span class="member">${member} <small>Member</small></span>${upsell ? `<span style="padding-left:5px">${price}</span>` : `<span>${price} <small>Non-member</small></span>`}</div>
           <p class="small muted">${sub}</p>
-          ${upsell ? `<button class="card-cta center"><span>Add To Bag</span></button>` : `<button class="card-cta"><span>Quick Shop</span><span>From $40.50</span></button>`}
+          ${upsell ? `<button class="card-cta center"><span>Add To Bag</span></button>` : `<button class="card-cta"><span>Quick Shop</span><span>From ${member}</span></button>`}
         </div>
       </div>
     </article>`;
   }
+  const RECIRC = [
+    { name: "The Standards Hooded Sweatshirt", img: "assets/hoodie-orange.png", crop: true },
+    { name: "Women's Mockneck Arch Princeton", img: "assets/mockneck-black.jpg", member: "$64.80", price: "$72" },
+    { name: "Barbarian Heyday Tiger Sweater", img: "assets/tiger-sweater-black.jpg", sub: "Black", member: "$126", price: "$140" },
+    { name: "League Women's Highland Quilted 1/4 Zip", img: "assets/quilted-zip-dew.jpg", sub: "Dew", member: "$85.50", price: "$95" },
+  ];
   function renderRecirc() {
-    $("#recircTitle").textContent = P === HOODIE ? "More to discover" : "You might also like";
-    $("#recirc").innerHTML = Array.from({ length: 4 }, () => card({ name: "The Standards Hooded Sweatshirt", img: "assets/hoodie-orange.png", crop: true })).join("");
+    // Real items from pustore.com; member price is 10% off
+    $("#recirc").innerHTML = RECIRC.map(card).join("");
     wireCards($("#recirc"));
   }
   function wireCards(root) {
