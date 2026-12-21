@@ -484,7 +484,7 @@
     .quick.is-open { transform: none; }
     .quick .qs-head { order: 0; }
     .qs-media { display: none; } /* phones keep the gallery inside the sheet */
-    .qs-track { height: 240px; }
+    .qs-track { height: 240px; width: 240px; margin: 0 auto; } /* 240px square (Figma 408:58949, 408:56088, 408:59788) */
     .qs-gallery { gap: 12px; }
     .qs { gap: 20px; }
     .qs-title h2 { font-size: 21px; }
@@ -768,7 +768,7 @@
     const flat = FLAT = c.toDataURL("image/jpeg", .92);
     grid.querySelectorAll("img[data-flat]").forEach(im => im.src = flat);
     // Quick shop may already be showing the bundle with the stand-in crew shot
-    if (Q && Q.bundle === "letter") { const im = document.querySelector("#qsMedia .qs-slide img"); if (im) im.src = flat; }
+    if (Q && Q.bundle === "letter") document.querySelectorAll("#quick .qs-track .qs-slide:first-child img").forEach(im => im.src = flat);
   });
   grid.querySelectorAll(".card-heart").forEach(h => h.onclick = e => { e.stopPropagation(); h.classList.toggle("is-saved"); });
   grid.querySelectorAll("[data-qs]").forEach(el => el.addEventListener("click", e => {
@@ -909,7 +909,7 @@
     quick.classList.toggle("qs-bundle", p.bundle === "letter");
     quick.classList.toggle("qs-party", p.bundle === "party");
     if (p.bundle === "letter") {
-      qs.innerHTML = `${head("What’s Included")}
+      qs.innerHTML = `<div class="qs-top">${head("What’s Included")}${gallery(mediaSlides(p), "qs-inline")}</div>
         <div class="qs-title"><h2>${p.name}</h2><p class="qs-was">${p.was}</p>${priceRow(p.member, p.price)}</div>
         ${LETTER_ITEMS.map((it, k) => `<div class="bitem">
           <img src="${it.colors[qsel.b[k]].img}" alt="">
@@ -922,7 +922,7 @@
         ${atb(p.price)}
         <a class="u-link ink qs-more" href="../pdp/?state=bundle">See Full Details</a>`;
     } else if (p.bundle === "party") {
-      qs.innerHTML = `${head()}
+      qs.innerHTML = `<div class="qs-top">${head()}${gallery(mediaSlides(p), "qs-inline")}</div>
         <div class="qs-title"><h2>${p.name}</h2>${priceRow(p.member, p.price)}</div>
         ${PARTY_ITEMS.map(([n, meta]) => `<div class="pitem"><img src="assets/banner-icon.png" alt=""><div><p class="bold">${n}</p>${meta.length ? `<p>${meta.join(`<span class="bar">|</span>`)}</p>` : ""}</div></div>`).join("")}
         ${atb(p.price)}
