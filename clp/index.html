@@ -509,34 +509,43 @@
 
   /* In-page bundle module (Figma 412:60997): photo spans two columns, copy in the third.
      The + toggle grows into "See What's Included" on hover and opens a list over the photo. */
-  .bmod { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--black); color: var(--white); overflow: hidden; }
+  .bmod { --soft: cubic-bezier(.65, 0, .35, 1); --lw: 118px; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--black); color: var(--white); overflow: hidden; }
   .bmod-media { position: relative; grid-column: span 2; aspect-ratio: 1025 / 769; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; padding: 40px; }
   .bmod-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .bmod-toggle {
     position: relative; display: inline-flex; align-items: center; height: 20px; padding: 0 5px;
     background: var(--white); color: var(--black); font-size: 14px; line-height: 1; white-space: nowrap;
-    transition: background-color .25s var(--ease);
+    transition: background-color .4s var(--soft);
   }
-  .bmod-label { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; margin-right: 0; padding-bottom: 2px; transition: max-width .45s var(--ease), margin .45s var(--ease), opacity .25s var(--ease); }
-  .bmod-toggle svg { flex: none; transition: transform .35s var(--ease); }
+  .bmod-label { display: inline-block; width: 0; overflow: hidden; opacity: 0; margin-right: 0; padding-bottom: 2px; transition: width .55s var(--soft), margin .55s var(--soft), opacity .4s var(--soft); }
+  .bmod-toggle svg { flex: none; transition: transform .55s var(--soft); }
   .bmod.is-hover .bmod-toggle, .bmod-toggle:focus-visible { background: var(--orange); }
-  .bmod.is-hover .bmod-label, .bmod-toggle:focus-visible .bmod-label { max-width: 160px; margin-right: 10px; opacity: 1; }
+  .bmod.is-hover .bmod-label, .bmod-toggle:focus-visible .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
   .bmod.is-open .bmod-toggle { background: var(--white); }
-  .bmod.is-open .bmod-label { max-width: 0; margin-right: 0; opacity: 0; }
+  .bmod.is-open .bmod-label { width: 0; margin-right: 0; opacity: 0; }
   .bmod.is-open .bmod-toggle svg { transform: rotate(45deg); }
   @media (hover: hover) {
     .bmod:not(.is-open) .bmod-toggle:hover { background: var(--orange); }
-    .bmod:not(.is-open) .bmod-toggle:hover .bmod-label { max-width: 160px; margin-right: 10px; opacity: 1; }
+    .bmod:not(.is-open) .bmod-toggle:hover .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
     .bmod.is-open .bmod-toggle:hover { background: var(--orange); }
   }
   .bmod-panel {
     position: relative; flex: 1 1 0; min-height: 0; width: min(420px, 100%); color: var(--black); background: var(--white);
     display: flex; flex-direction: column;
     clip-path: inset(100% 0 0 0); visibility: hidden;
-    transition: clip-path .5s var(--ease), visibility 0s .5s;
+    transition: clip-path .6s var(--soft), visibility 0s .6s;
   }
-  .bmod.is-open .bmod-panel { clip-path: inset(0); visibility: visible; transition: clip-path .5s var(--ease), visibility 0s; }
-  .bmod-scroll { flex: 1 1 auto; overflow-y: auto; padding: 20px 20px 30px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+  .bmod.is-open .bmod-panel { clip-path: inset(0); visibility: visible; transition: clip-path .8s var(--soft), visibility 0s; }
+  /* the list settles in just behind the panel edge */
+  .bmod-scroll { opacity: 0; transform: translateY(12px); transition: opacity .3s var(--soft), transform .3s var(--soft); }
+  .bmod.is-open .bmod-scroll { opacity: 1; transform: none; transition: opacity .6s var(--soft) .25s, transform .7s var(--soft) .2s; }
+  /* Scroll hint: Dark Dark Cream down arrow over the fade, gone once the list reaches its end */
+  .bmod-more { position: absolute; left: 50%; bottom: 8px; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; margin-left: -12px; color: var(--grey); transition: opacity .35s var(--soft), color .25s var(--soft); }
+  .bmod-more:hover { color: var(--black); }
+  .bmod-panel.at-end .bmod-more { opacity: 0; pointer-events: none; }
+  .bmod-panel::after { transition: opacity .35s var(--soft); }
+  .bmod-panel.at-end::after { opacity: 0; }
+  .bmod-scroll { flex: 1 1 auto; overflow-y: auto; padding: 20px 20px 44px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
   .bmod-panel .eyebrow { padding-bottom: 10px; }
   .bmod-panel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(rgba(255,255,255,0), #fff 50%); pointer-events: none; }
   .bitem-row { display: flex; gap: 20px; padding-top: 10px; border-top: 1px solid var(--dark-cream); }
@@ -584,7 +593,7 @@
     .bmod-cta { align-self: stretch; font-size: 16px; }
     .bmod-media { padding: 20px; }
     .bmod-toggle { height: 22px; }
-    .bmod-label, .bmod.is-open .bmod-label { max-width: 160px; margin-right: 10px; opacity: 1; }
+    .bmod-label, .bmod.is-open .bmod-label { width: var(--lw); margin-right: 10px; opacity: 1; }
     .bmod.is-open .bmod-toggle svg { transform: none; }
     .bmod-panel { display: none; }
   }
@@ -1096,6 +1105,7 @@
       <div class="bmod-panel" id="bmodPanel" role="region" aria-label="What’s included in The Superfan Bundle">
         <div class="bmod-scroll"><p class="eyebrow">What’s Included</p>
         ${SUPERFAN_ITEMS.map(([n, s, img]) => `<div class="bitem-row"><img src="${img}" alt=""><div><p>${n}</p><p>${s}</p></div></div>`).join("")}</div>
+        <button class="bmod-more" id="bmodMore" aria-label="Scroll for more items" tabindex="-1"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       </div>
       <button class="bmod-toggle" id="bmodToggle" aria-expanded="false" aria-controls="bmodPanel"><span class="bmod-label">See What’s Included</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M.8 5h8.4M5 .8v8.4" stroke="currentColor" stroke-width="1.1"/></svg></button>
     </div>
@@ -1110,7 +1120,15 @@
   // After the second row: the membership tile plus seven products
   grid.insertBefore(bmod, grid.children[8] || null);
   const bToggle = $("#bmodToggle"), phone = matchMedia("(max-width: 600px)");
+  const bPanel = $("#bmodPanel"), bScroll = bPanel.querySelector(".bmod-scroll");
+  const syncMore = () => bPanel.classList.toggle("at-end", bScroll.scrollTop + bScroll.clientHeight >= bScroll.scrollHeight - 4);
+  bScroll.addEventListener("scroll", syncMore, { passive: true });
+  addEventListener("resize", syncMore);
+  $("#bmodMore").onclick = () => bScroll.scrollBy({ top: bScroll.clientHeight * .6, behavior: "smooth" });
+  const measureLabel = () => { const l = bmod.querySelector(".bmod-label"); bmod.style.setProperty("--lw", l.scrollWidth + "px"); };
+  measureLabel(); document.fonts?.ready.then(measureLabel);
   function setBundleOpen(on) {
+    if (on) { bScroll.scrollTop = 0; requestAnimationFrame(syncMore); }
     bmod.classList.toggle("is-open", on); bmod.classList.remove("is-hover");
     bToggle.setAttribute("aria-expanded", on);
     bToggle.setAttribute("aria-label", on ? "Close what’s included" : "See what’s included");
